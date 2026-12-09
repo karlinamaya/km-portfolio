@@ -118,8 +118,17 @@ main{margin-left:var(--side)}
 .now div:last-child{border-bottom:1px dashed var(--line)}
 .now span:last-child{color:var(--mut)}
 .contact h2{font:400 clamp(2.2rem,5vw,3.4rem)/1.1 var(--serif);letter-spacing:-.02em}
-.contact .mail{display:inline-block;margin-top:1.4rem;font-size:1.2rem;text-underline-offset:.25em}
-.contact .mail.copied{color:var(--mut);text-decoration-style:dashed}
+.contact .mail{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.4rem;font-size:1.2rem;text-decoration:none}
+.contact .mail-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.contact .mail.copied .mail-t{color:var(--mut);text-decoration-style:dashed}
+/* copy icon: fades in on hover or keyboard focus; always shown on touch screens.
+   top:.1em lines it up with the lowercase letters instead of the capital height */
+.contact .mail .ic{width:1.05rem;height:1.05rem;flex:none;position:relative;top:.1em;color:var(--mut);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.contact .mail:hover .ic,.contact .mail:focus-visible .ic,.contact .mail.copied .ic{opacity:1;transform:none}
+@media (hover:none){.contact .mail .ic{opacity:1;transform:none}}
+.contact .mail .ic-check,.contact .mail.copied .ic-copy{display:none}
+.contact .mail.copied .ic-check{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .links{display:flex;gap:1.4rem;margin-top:1rem;color:var(--mut)}
 .links a{text-underline-offset:.25em}
 .links a:hover{color:var(--ink)}
@@ -383,10 +392,13 @@ main{margin-left:var(--side)}
 .cards3 ul{margin:.2rem 0 0 1.1rem!important;padding:0}
 .cards3 .step{margin-bottom:.7rem}
 @media (max-width:700px){.cards3{grid-template-columns:1fr}}
-/* Figma-style page list */
+/* Figma-style page list: follows the site's light/dark theme */
+.fpl-panel{--fp-bg:#fff;--fp-ink:#1f2a2e;--fp-mut:#6b6b6b;--fp-line:#e5e5e5;background:var(--fp-bg);color:var(--fp-ink);font-weight:400}
+:root[data-theme="dark"] .fpl-panel{--fp-bg:#2c2c2c;--fp-ink:#e6e6e6;--fp-mut:#bdbdbd;--fp-line:#444}
 .fpl{display:grid;gap:.15rem;font:400 .68rem/1.5 var(--sans)}
 .fpl span{display:flex;align-items:center;gap:.5rem;padding-left:1rem}
-.fpl span::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#e6e6e6;flex:none}
-.fpl .h{padding:.5rem 0 .15rem;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:#bdbdbd;border-top:1px solid #444}
-.fpl .h:first-child{border-top:0;padding-top:0}
+.fpl span::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--fp-ink);flex:none}
+/* divider: margin above and padding below are tuned so the line sits midway between the text */
+.fpl .h{margin-top:.5rem;padding:.6rem 0 .15rem;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fp-mut);border-top:1px solid var(--fp-line)}
+.fpl .h:first-child{margin-top:0;padding-top:0;border-top:0}
 .fpl .h::before{display:none}

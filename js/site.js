@@ -17,20 +17,30 @@ document.querySelectorAll('[data-u][data-d]').forEach(function (a) {
   var m = a.dataset.u + '@' + a.dataset.d;
   a.href = 'mailto:' + m;
   if (!a.hasAttribute('data-show')) return;
-  a.textContent = m;
+  // Visible text lives in .mail-t when present, so the copy icon next to it survives
+  var label = a.querySelector('.mail-t') || a;
+  var status = document.getElementById('mail-status');
+  label.textContent = m;
 
-  // The visible address copies itself on click and briefly says so.
+  // The visible address copies itself on click, shows a checkmark and briefly says so.
+  // Screen readers hear the confirmation through the #mail-status live region.
   // If copying isn't allowed, the click opens an email as usual.
   if (!navigator.clipboard) return;
   a.title = 'Click to copy';
+  a.setAttribute('aria-label', m + ', copy email address');
   var t;
   a.addEventListener('click', function (e) {
     e.preventDefault();
     navigator.clipboard.writeText(m).then(function () {
-      a.textContent = 'Copied to clipboard';
+      label.textContent = 'Copied to clipboard';
       a.classList.add('copied');
+      if (status) status.textContent = 'Email address copied to clipboard';
       clearTimeout(t);
-      t = setTimeout(function () { a.textContent = m; a.classList.remove('copied'); }, 1600);
+      t = setTimeout(function () {
+        label.textContent = m;
+        a.classList.remove('copied');
+        if (status) status.textContent = '';
+      }, 1600);
     }, function () { location.href = 'mailto:' + m; });
   });
 });
