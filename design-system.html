@@ -5,7 +5,7 @@
 <script>(function(){var s;try{s=localStorage.getItem('theme-v6')}catch(e){}var r=document.documentElement;r.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building a Design System from Scratch – Karlina Maya</title>
-<meta name="description" content="Case study: how I audited an internal authoring platform and built a 50+ component Figma design system for K-12 digital products.">
+<meta name="description" content="Case study: how I audited two internal K-12 authoring tools and built a 50+ component Figma design library.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <aside class="side">
   <div>
     <a class="mono-logo" href="index.html" aria-label="Home">KM</a>
-    <nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#">Resume</a></nav>
+    <nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
   </div>
   <button class="tog" id="tog" aria-label="Toggle light and dark mode">
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -27,99 +27,399 @@
 
 <main>
 <div class="wrap">
+
+  <!-- ===== HERO ===== -->
   <div class="hero">
     <span class="kicker">Case study · Design systems</span>
     <h1>Building a design system from scratch</h1>
-    <p class="lede">An internal authoring platform used to build K-12 digital products had no shared components. I led the project from start to finish: I audited the platform, documented where it was inconsistent, and designed and built a 50+ component Figma library that designers could actually use.</p>
+    <p class="lede">The internal tools used to build K-12 lessons had no shared components or design standards. I audited them, documented every inconsistency, and built the platform's first design library.</p>
+    <div class="stats">
+      <div><b>50+</b><span>component sets built in Figma</span></div>
+      <div><b>42</b><span>colors found in use across the platform</span></div>
+      <div><b>2</b><span>authoring tools audited end to end</span></div>
+    </div>
     <dl class="meta">
       <div><dt>Role</dt><dd>UX Design Intern</dd></div>
       <div><dt>Company</dt><dd>McGraw Hill, School (K-12)</dd></div>
-      <div><dt>Timeline</dt><dd>Jun 2025 – Dec 2025</dd></div>
-      <div><dt>Worked With</dt><dd>UX Manager, Engineers, TPMs</dd></div>
+      <div><dt>Timeline</dt><dd>Jun – Dec 2025</dd></div>
+      <div><dt>Worked with</dt><dd>UX manager, designers, PMs, engineers</dd></div>
       <div><dt>Tools</dt><dd>Figma</dd></div>
     </dl>
-    <p class="note"><b>A note on the visuals:</b> this is internal software, so the screens here are recreated with generic content and product names are left out. The process and decisions are real.</p>
+    <p class="note"><b>About the visuals:</b> this is internal software, so screens are recreated and product names are left out. The findings and components are real.</p>
   </div>
 
-  <section aria-labelledby="sum">
-    <h2 id="sum">The short version</h2>
-    <div class="tldr">
-      <div><b>The problem</b>Two authoring tools, no shared components, and a UI that looked and behaved differently from screen to screen.</div>
-      <div><b>What I did</b>Catalogued every component in use, documented the inconsistencies, and built reusable Figma components that stayed true to the real product.</div>
-      <div><b>The outcome</b>50+ component sets, now used in Figma dev handoff files and as the foundation for later platform updates.</div>
-    </div>
-  </section>
-
-  <section aria-labelledby="ctx"><div class="panel read"><h2 id="ctx">The context</h2>
-    <p>Authors at McGraw Hill build digital K-12 lessons and activities using two internal tools. The <b>template authoring tool</b> uses widgets to create templates, including templates for instruction and evaluation. The <b>course authoring tool</b> then uses those templates to build the pages within an activity.</p>
-    <p>The two tools were built over time by different teams, and there was no shared design library. Designers were recreating common elements from scratch or copying them from live screens, and each copy drifted a little further from the last. That slowed design work and made the product feel uneven to the authors using it every day.</p>
-    <figure class="ph"><div class="box"><div><b>Visual: how the two tools relate</b>A simple diagram: template authoring tool → templates → course authoring tool → activity pages. Use generic labels and boxes, no real screens.</div></div><figcaption>How the two authoring tools connect.</figcaption></figure>
+  <!-- ===== CONTEXT ===== -->
+  <section aria-labelledby="ctx"><div class="read">
+    <span class="step">Context</span>
+    <h2 id="ctx">No source of truth for design</h2>
+    <p class="lead">Authors build digital lessons in two connected tools. Many teams worked across them, but there were no shared design standards or components to build from. Each team solved the same UI problems its own way, so buttons, inputs and colors drifted apart, and designers copied elements from live screens.</p>
+    <figure>
+      <div class="stage fig"><div class="flow" role="img" aria-label="The template authoring tool combines widgets into templates. The course authoring tool uses those templates to build activity pages.">
+        <div class="node tool"><span class="tag">Tool 1</span><b>Template authoring tool</b><span class="sub">Combines widgets into templates</span><div class="chips acc"><i>Text</i><i>Image</i><i>Multiple choice</i></div></div>
+        <span class="arr">→</span>
+        <div class="node out"><span class="tag">Output</span><b>Templates</b><span class="sub">For instruction and evaluation</span><div class="chips"><i>Instruction</i><i>Evaluation</i></div></div>
+        <span class="arr">→</span>
+        <div class="node tool"><span class="tag">Tool 2</span><b>Course authoring tool</b><span class="sub">Fills templates with lesson content</span><div class="chips acc"><i>Content</i><i>Pages</i></div></div>
+        <span class="arr">→</span>
+        <div class="node out"><span class="tag">Output</span><b>Activity pages</b><span class="sub">What students see</span><div class="pages"><i></i><i></i><i></i></div></div>
+        <span class="tag note">No shared components or design standards across either tool</span>
+      </div></div>
+      <figcaption>How the two authoring tools connect.</figcaption>
+    </figure>
   </div></section>
 
-  <section aria-labelledby="goal"><div class="panel read"><h2 id="goal">The goal</h2>
-    <p>Create a cohesive authoring experience by:</p>
-    <ol>
-      <li>Gathering and organizing every existing use of each component.</li>
-      <li>Identifying and documenting where they were inconsistent.</li>
-      <li>Building reusable component sets for future design work.</li>
+  <!-- ===== GOAL ===== -->
+  <section aria-labelledby="goal"><div class="read">
+    <span class="step">Goal</span>
+    <h2 id="goal">Create a cohesive authoring experience</h2>
+    <ol class="goals">
+      <li><a href="#inventory"><b>1</b><span>Gather and organize every existing component</span><small>Taking inventory ↓</small></a></li>
+      <li><a href="#audit"><b>2</b><span>Identify and document the inconsistencies</span><small>The audit ↓</small></a></li>
+      <li><a href="#build"><b>3</b><span>Build reusable component sets for future work</span><small>The library ↓</small></a></li>
     </ol>
   </div></section>
 
-  <section aria-labelledby="inv"><div class="panel read"><h2 id="inv">Step 1: Taking inventory</h2>
-    <p>I started by organizing the Figma file before drawing a single component. Each page held one component type, grouped by style and atomic level, with separate sections for the template and course tools. That gave me a place to put everything I found and a structure the final library could grow into.</p>
-    <h3>Cataloguing what already existed</h3>
-    <p>I then collected every instance of buttons, inputs, dropdowns, and other elements across both tools, noting where each appeared and how it was used. Seeing them side by side is what made the scale of the inconsistency clear.</p>
-    <figure class="ph"><div class="box"><div><b>Visual: the inventory board</b>A grid of recreated button instances (or any component), each labeled with where it was used. Show enough variety that the viewer sees the problem at a glance.</div></div><figcaption>Every button variation found across the platform, collected in one place.</figcaption></figure>
-    <h3>Logging bugs along the way</h3>
-    <p>While going through each component, I ran into behavior that didn't seem to work as intended. Rather than ignore it, I logged each issue in a spreadsheet with the tool, the feature, a description, steps to reproduce, and a screenshot, so the product team could act on it.</p>
-    <figure class="ph"><div class="box"><div><b>Visual: the bug log</b>A recreated spreadsheet with 3–4 sample rows and the columns: tool, feature, description, how to replicate, screenshot. Use made-up issues.</div></div><figcaption>A bug log that turned side observations into something the team could act on.</figcaption></figure>
+  <!-- ===== STEP 1 ===== -->
+  <section aria-labelledby="inventory"><div class="read">
+    <span class="step">Step 1</span>
+    <h2 id="inventory">Taking inventory</h2>
+    <p class="lead">Before drawing a single component, I set up the Figma file: one page per component type, grouped into styles and atoms, plus a page for each tool. Then I collected every instance of each component and noted where it lived.</p>
+    <figure>
+      <div class="stage fig"><div class="duo">
+        <div>
+          <span class="lbl">File structure</span>
+          <div class="ui pages-list" style="background:#2c2c2c;color:#e6e6e6;font-weight:400">
+            <div class="fpl">
+              <span class="h">Styles</span><span>Typography</span><span>Colors</span>
+              <span class="h">Atoms</span><span>Buttons</span><span>Icons</span><span>Badges &amp; chips</span><span>Tabs</span><span>Dropdown</span><span>Inputs</span><span>Radio buttons</span><span>Text area</span><span>Checkbox</span><span>Alerts</span><span>Modals</span>
+              <span class="h">Stages</span><span>Course tool</span><span>Template tool</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Every button, with where it's used</span>
+          <div class="ui" style="padding:0">
+            <div class="inst">
+              <div class="r"><span>Topic page<br>Header</span><span><span class="b"><i class="pl"></i>Add Topic</span><span class="b h"><i class="pl"></i>Add Topic</span><span class="b d"><i class="pl"></i>Add Topic</span></span></div>
+              <div class="r"><span>Activity<br>Widgets</span><span><span class="b" style="border-radius:2px"><i class="pl"></i>Add Widget</span><span class="b x" style="border-radius:2px"><i class="pl"></i>Add Widget</span></span></div>
+              <div class="r"><span>Modal<br>Footer</span><span><span class="b s">Cancel</span><span class="b d">Save</span><span class="b s" style="text-transform:lowercase">cancel</span><span class="b" style="background:#265867;border-color:#265867">add</span></span></div>
+              <div class="r"><span>Widget<br>Settings</span><span><span class="b" style="width:100%;justify-content:center">Edit</span></span></div>
+              <div class="r"><span>Image<br>widget</span><span><span class="b"><i class="pl"></i>Add Image</span><span class="b s"><i class="pl"></i>Add Image</span></span></div>
+              <div class="r"><span>Import<br>panel</span><span><span class="b" style="background:#3e6977;border-color:#3e6977">Upload CSV</span><span class="b ic s"><i class="pl"></i></span></span></div>
+              <div class="r"><span>Passage<br>editor</span><span><span class="b" style="background:#2f6fde;border-color:#2f6fde;border-radius:3px">Apply</span><span class="b s" style="color:#1f2a2e;border-color:#cdcdcd">Delete</span><span class="b s" style="color:#1f2a2e;border-color:#cdcdcd">Close</span></span></div>
+              <div class="r"><span>Template<br>list</span><span><span class="b ic"><i class="pl"></i></span><span class="b s">Preview</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>Left: how I organized the file. Right: a slice of the button inventory (recreated).</figcaption>
+    </figure>
+
   </div></section>
 
-  <section aria-labelledby="aud"><div class="panel read"><h2 id="aud">Step 2: What the audit found</h2>
-    <p>With everything in one place, patterns of inconsistency showed up quickly. I documented four main areas.</p>
+  <!-- ===== STEP 2 ===== -->
+  <section aria-labelledby="audit"><div class="read">
+    <span class="step">Step 2</span>
+    <h2 id="audit">What the audit found</h2>
+    <p class="lead">Seeing every instance side by side made the drift obvious. I grouped the findings into four areas.</p>
+
     <h3>Spacing and icons</h3>
-    <p>Margins were missing or varied between screens, and the same idea was often represented by different icons.</p>
+    <p>Buttons touched with no margin between them, and the same idea used different icons.</p>
+    <figure>
+      <div class="stage fig"><div class="duo">
+        <div>
+          <span class="lbl">Lack of margins</span>
+          <div class="ui" style="display:grid;gap:1.1rem;justify-items:start">
+            <span class="spot tight"><span class="b s" style="border-radius:4px 0 0 4px">cancel</span><span class="b" style="border-radius:0 4px 4px 0">add</span></span>
+            <span class="spot" style="gap:0"><span class="b s ic" style="border-radius:4px 0 0 4px">▢</span><span class="b s ic" style="border-radius:0 4px 4px 0">▤</span></span>
+            <span class="note">Buttons placed edge to edge, with no spacing between actions.</span>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Inconsistent icons</span>
+          <div class="ui" style="display:grid;gap:1rem">
+            <div class="row-i">
+              <span><span class="cb" style="background:#3e6977;border-radius:4px"></span><span class="hex">Checkbox A</span></span>
+              <span><span class="cb" style="background:#fff;color:#1f2a2e;box-shadow:inset 0 0 0 1.5px #1f2a2e;border-radius:1px"></span><span class="hex">Checkbox B</span></span>
+              <span><span class="cb" style="background:#2f6fde;border-radius:3px"></span><span class="hex">Checkbox C</span></span>
+            </div>
+            <div class="row-i">
+              <span><span class="ii">i</span><span class="hex">Info A</span></span>
+              <span><span class="ii bx">i</span><span class="hex">Info B</span></span>
+              <span><span class="ii dk">i</span><span class="hex">Info C</span></span>
+            </div>
+            <span class="note">Three checkbox styles and three info icons, plus tooltips that were blank or repeated the label.</span>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>Small mismatches like these add up across hundreds of screens.</figcaption>
+    </figure>
+
     <h3>Modals</h3>
-    <p>I compared the standard modal properties against the modals that deviated from them, annotating each difference.</p>
-    <figure class="ph"><div class="box"><div><b>Visual: annotated modal comparison</b>Two or three recreated modals side by side with callouts on what differs (padding, header style, button placement).</div></div><figcaption>Modals that should have matched, annotated with where they didn't.</figcaption></figure>
+    <p>I defined what a standard modal looked like, then annotated every modal that broke from it.</p>
+    <figure>
+      <div class="stage fig"><div class="duo">
+        <div>
+          <span class="lbl">Standard modal</span>
+          <div class="ui">
+            <div style="display:flex;align-items:center;gap:.4rem;margin-bottom:.7rem"><span class="b"><i class="pl"></i>Add Topic</span><span class="pin">1</span></div>
+            <div class="mdl">
+              <div class="mh">Add Topic</div>
+              <div class="mb"><span>Topic * <span class="pin">2</span></span><div class="fd"></div><span>Description</span><div class="fd ta"></div></div>
+              <div class="mf"><span class="pin">3</span><span class="b s">Cancel</span><span class="b d">Save</span></div>
+            </div>
+            <div class="legend">
+              <span><span class="pin">1</span>The header matches the button that opens it</span>
+              <span><span class="pin">2</span>Input labels use regular weight</span>
+              <span><span class="pin">3</span>Actions are Cancel, then Save or Confirm</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Inconsistencies</span>
+          <div class="ui" style="display:grid;gap:1rem">
+            <div>
+              <div class="mdl sm"><div class="mh">Create Activity</div><div class="mb"><span>Activity type *</span><div class="fd"></div></div></div>
+              <div class="issue"><span class="pin">1</span>Opened by "Add Activity", but titled "Create Activity"</div>
+            </div>
+            <div>
+              <div class="mdl sm bold"><div class="mh">Add Skill Group</div><div class="mb"><span>Skill group *</span><div class="fd"></div></div></div>
+              <div class="issue"><span class="pin">2</span>Bold input labels</div>
+            </div>
+            <div>
+              <div class="mdl sm odd"><div class="mh">Excerpts</div><div class="mb"><span>Excerpt name *</span><div class="fd"></div></div><div class="mf"><span class="b blue">Apply</span><span class="b">Delete</span><span class="b">Close</span></div></div>
+              <div class="issue"><span class="pin">3</span>Different type, colors and actions from every other modal</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>Modals that should have matched, annotated with where they didn't.</figcaption>
+    </figure>
+
     <h3>Badges</h3>
-    <p>Different badge colors were used for the same purpose, and others differed only slightly in color or corner radius, which suggests they were created independently rather than chosen on purpose.</p>
-    <figure class="ph"><div class="box"><div><b>Visual: badge comparison</b>Several near-identical badges in a row, labeled with their use case, so the subtle differences are visible.</div></div><figcaption>The same use case, shown with different badges.</figcaption></figure>
+    <p>Badges for the same purpose used different colors and corner radii depending on where they appeared.</p>
+    <figure>
+      <div class="stage fig"><div class="duo">
+        <div>
+          <span class="lbl">Activity count badge</span>
+          <div class="ui">
+            <div class="pairs">
+              <div><span class="bg" style="background:#007c91">1 Activity</span><span class="hex">Badge 1 · #007C91</span></div>
+              <div><span class="bg" style="background:#3f7aa3">0 Activities</span><span class="hex">Badge 2 · #3F7AA3</span></div>
+            </div>
+            <p class="note">Two colors for the same job. <span class="rec">#007C91</span> is used more consistently across the platform, so I recommended it.</p>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Page count badge</span>
+          <div class="ui">
+            <div class="pairs">
+              <div><span class="pc">Activity Pages <span class="bg" style="background:#006a7c;border-radius:6px">0</span></span><span class="hex">#006A7C · 6px radius</span><span class="hex">Long passage activity</span></div>
+              <div><span class="pc">Instruction Pages <span class="bg" style="background:#007c91;border-radius:14px">5</span></span><span class="hex">#007C91 · 14px radius</span><span class="hex">Standard activity</span></div>
+            </div>
+            <p class="note">The style changed by activity type. The <span class="rec">standard activity</span> version matched the rest of the platform.</p>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>The same badge, styled differently depending on where it appeared.</figcaption>
+    </figure>
+
     <h3>Color</h3>
-    <p>I built a color ramp showing every color in the platform and where it was used. Many were nearly identical, and many appeared in only one place. For example, the error alert used a different fill depending on where it appeared, and one toggle used a one-off hex value that was close to the most common color but not the same.</p>
-    <p>My recommendation was to consolidate them into a smaller, more intentional color system.</p>
-    <figure class="ph"><div class="box"><div><b>Visual: the color ramp</b>The ramp of every color found, with use cases beside each, and a callout on near-duplicates. This is likely your strongest audit visual.</div></div><figcaption>Every color in use, mapped to its purpose. Near-duplicates are the opportunity.</figcaption></figure>
+    <p>I mapped every color in the platform to where it was used. Many were near-duplicates, and many had only one use.</p>
+    <figure>
+      <div class="stage fig"><div class="ui">
+        <div class="ramp" role="img" aria-label="42 colors found in the platform, including several near-duplicate teals">
+          <i style="--c:#00212b" title="#00212B · Badges (skill group)"></i>
+          <i style="--c:#004450" title="#004450 · Modal header"></i>
+          <i style="--c:#265867" title="#265867 · Table header, widget checkbox"></i>
+          <i style="--c:#3e6977" title="#3E6977 · Table header (hover)"></i>
+          <i class="dup" style="--c:#016576" title="#016576 · Toggle (off, pressed)"></i>
+          <i class="dup" style="--c:#006a7c" title="#006A7C · Secondary button label, icon outline"></i>
+          <i class="dup" style="--c:#007083" title="#007083 · Toggle (off)"></i>
+          <i class="dup" style="--c:#047082" title="#047082 · Toggle (on, pressed)"></i>
+          <i style="--c:#007c91" title="#007C91 · Primary button, accent text, icons, toggle (on)"></i>
+          <i style="--c:#009bb5" title="#009BB5 · Icon accent"></i>
+          <i style="--c:#4b97a7" title="#4B97A7 · Text input outline"></i>
+          <i style="--c:#679ca9" title="#679CA9 · Secondary button outline (disabled)"></i>
+          <i class="dup" style="--c:#87b1bd" title="#87B1BD · Toggle (off, disabled)"></i>
+          <i class="dup" style="--c:#8ab7c3" title="#8AB7C3 · Toggle (on, disabled)"></i>
+          <i style="--c:#91bdc7" title="#91BDC7 · Decrement button (disabled)"></i>
+          <i style="--c:#a7cbd3" title="#A7CBD3 · Text input outline (disabled)"></i>
+          <i class="dup" style="--c:#bdd6dc" title="#BDD6DC · Toggle (focus, outline)"></i>
+          <i class="dup" style="--c:#bcd3d8" title="#BCD3D8 · Toggle (focus, outline, pressed)"></i>
+          <i style="--c:#b2c4c9" title="#B2C4C9 · Increment button (disabled)"></i>
+          <i style="--c:#7f98a1" title="#7F98A1 · Checkbox (disabled)"></i>
+          <i style="--c:#658892" title="#658892 · Decrement button"></i>
+          <i style="--c:#83a0a8" title="#83A0A8 · Secondary button label (disabled)"></i>
+          <i style="--c:#e0e7e9" title="#E0E7E9 · Secondary button (hover)"></i>
+          <i class="dup" style="--c:#f8f9fa" title="#F8F9FA · Secondary button (default)"></i>
+          <i class="dup" style="--c:#f8f9f9" title="#F8F9F9 · Toggle (disabled)"></i>
+          <i style="--c:#f0f3f4" title="#F0F3F4 · Header fill, disabled input, alert fill"></i>
+          <i style="--c:#eaecef" title="#EAECEF · Tab (hover, outline)"></i>
+          <i style="--c:#e5e5e5" title="#E5E5E5 · Toggle (pressed)"></i>
+          <i style="--c:#cdcdcd" title="#CDCDCD · Dividers"></i>
+          <i class="dup" style="--c:#fdeded" title="#FDEDED · Error alert fill (long passage)"></i>
+          <i class="dup" style="--c:#f2dede" title="#F2DEDE · Error alert fill (standard activity)"></i>
+          <i style="--c:#ebccd1" title="#EBCCD1 · Error alert border"></i>
+          <i style="--c:#b0181e" title="#B0181E · Draft badge, widget error label"></i>
+          <i style="--c:#f15a4a" title="#F15A4A · Error fill (create activity)"></i>
+          <i style="--c:#ffcd00" title="#FFCD00 · Warning alert"></i>
+          <i style="--c:#615879" title="#615879 · Badges (long passage)"></i>
+          <i style="--c:#3f7aa3" title="#3F7AA3 · Badges (activity count)"></i>
+          <i style="--c:#a3c4db" title="#A3C4DB · Primary button (disabled)"></i>
+          <i style="--c:#c9e5dc" title="#C9E5DC · Badges (long passage)"></i>
+          <i style="--c:#96d7a1" title="#96D7A1 · Badges (long passage)"></i>
+          <i style="--c:#489a81" title="#489A81 · Success alerts"></i>
+          <i style="--c:#238834" title="#238834 · Success alerts"></i>
+        </div>
+        <div class="ramp-key"><span><i></i>Near-duplicates of another color</span><span>Hover a swatch to see where it was used</span></div>
+      </div></div>
+      <figcaption>Every color found in the platform. My recommendation: consolidate into a smaller, intentional palette.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage fig"><div class="duo">
+        <div>
+          <span class="lbl">Error alert fill</span>
+          <div class="ui">
+            <div class="pairs">
+              <div><span class="err" style="background:#f2dede;border-radius:99px"><i></i>Is required</span><span class="sw"><i style="--c:#f2dede"></i></span><span class="hex">#F2DEDE · Standard activity</span></div>
+              <div><span class="err" style="background:#fdeded;border-radius:2px"><i></i>A passage is required</span><span class="sw"><i style="--c:#fdeded"></i></span><span class="hex">#FDEDED · Long passage</span></div>
+            </div>
+            <p class="note">Two fills for the same error, depending on the activity type.</p>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Toggle</span>
+          <div class="ui">
+            <div class="pairs">
+              <div><span class="tg" style="--c:#007c91"></span><span class="sw"><i style="--c:#007c91"></i></span><span class="hex">#007C91 · On</span></div>
+              <div><span class="tg off" style="--c:#007083"></span><span class="sw"><i style="--c:#007083"></i></span><span class="hex">#007083 · Off</span></div>
+            </div>
+            <p class="note">#007083 appears nowhere else. Using <span class="rec">#007C91</span> for both states removes a one-off color.</p>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>Two examples of the near-duplicates, up close.</figcaption>
+    </figure>
   </div></section>
 
-  <section aria-labelledby="build"><div class="panel read"><h2 id="build">Step 3: Building the components</h2>
-    <p>Buttons, inputs, and dropdowns came first because they appeared everywhere. For each one I took the many instances I'd collected and distilled them into a small set of components with variants.</p>
-    <p>I designed and built every component in the library myself. Along the way, I gathered input from two designers who use the platform, the product managers who manage it, and the engineers who update it, and folded their feedback into the components.</p>
-    <p class="quote">Dozens of one-off instances became a few components that cover the same cases.</p>
-    <p>A deliberate choice: I kept the new components faithful to what already existed in the platform, rather than redesigning them. A complete redesign wasn't a priority. The product managers were focused on shipping new platform updates, which is also why a shared system hadn't been established earlier. Matching the live product kept engineering work to a minimum, so designers and engineers could adopt the library without a visual overhaul, and it made the library a standardization effort rather than a competing direction.</p>
-    <p>Fixing the inconsistencies themselves took advocacy. I made the case for updating them, and my audit findings became recommendations and guidelines for future work on the platform.</p>
-    <figure class="ph"><div class="box"><div><b>Visual: before and after for buttons</b>Left: a cluttered grid of every button instance found. Right: the final component set with its variants. Repeat the same layout for inputs and dropdowns, or show one in full and the others smaller.</div></div><figcaption>From many instances to a small set of reusable components.</figcaption></figure>
-    <figure class="ph"><div class="box"><div><b>Visual: component anatomy</b>One component broken down, with variants, states, and any usage notes. This shows how you document for other designers.</div></div><figcaption>One component set with its variants and states.</figcaption></figure>
-    <h3>Testing the library on real screens</h3>
-    <p>To check the components held up, I used them to build high-fidelity versions of pages from both authoring tools. This showed that the atomic pieces worked together and gave the team a reference for how finished screens should look.</p>
-    <figure class="ph"><div class="box"><div><b>Visual: screens built from the library</b>A recreated screen from each tool, built using your components. A generic content-editing tool is fine.</div></div><figcaption>Template and course tool pages built entirely from the new components.</figcaption></figure>
+  <!-- ===== STEP 3 ===== -->
+  <section aria-labelledby="build"><div class="read">
+    <span class="step">Step 3</span>
+    <h2 id="build">Building the components</h2>
+    <p class="lead">I started with buttons, inputs and dropdowns because they appear on nearly every screen. For each, I distilled dozens of instances into one component set with clear variants and states.</p>
+    <div class="callout"><b>A deliberate choice</b>I kept components faithful to the live product instead of redesigning them. The team was focused on shipping, so matching what existed meant engineers could adopt the library with almost no rework. The inconsistencies became documented recommendations for future updates.</div>
+
+    <figure class="tabs">
+      <div class="stage fig">
+        <div role="tablist" aria-label="Component sets">
+          <button role="tab" id="t-btn" aria-controls="p-btn">Buttons</button>
+          <button role="tab" id="t-in" aria-controls="p-in">Inputs</button>
+          <button role="tab" id="t-dd" aria-controls="p-dd">Dropdowns</button>
+        </div>
+
+        <div role="tabpanel" id="p-btn" aria-labelledby="t-btn"><div class="ba">
+          <div><span class="lbl">Instances gathered</span>
+            <div class="ui" style="padding:0"><div class="inst">
+              <div class="r"><span>Topic page</span><span><span class="b"><i class="pl"></i>Add Topic</span><span class="b h">Add Topic</span></span></div>
+              <div class="r"><span>Widgets</span><span><span class="b" style="border-radius:2px"><i class="pl"></i>Add Widget</span></span></div>
+              <div class="r"><span>Modal</span><span><span class="b s" style="text-transform:lowercase">cancel</span><span class="b" style="background:#265867;border-color:#265867">add</span></span></div>
+              <div class="r"><span>Import</span><span><span class="b" style="background:#3e6977;border-color:#3e6977">Upload CSV</span></span></div>
+              <div class="r"><span>Passages</span><span><span class="b" style="background:#2f6fde;border-color:#2f6fde">Apply</span><span class="b s" style="color:#1f2a2e;border-color:#cdcdcd">Close</span></span></div>
+              <div class="r"><span>Settings</span><span><span class="b" style="padding:0 1.4rem">Edit</span><span class="b ic s"><i class="pl"></i></span></span></div>
+              <div class="r"><span>Templates</span><span><span class="b s" style="border-radius:99px">Preview</span></span></div>
+            </div></div>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div><span class="lbl">Resulting component set</span>
+            <div class="ui scroll"><div class="cset" style="--n:6">
+              <span></span><span class="ch" style="grid-column:span 3">Primary</span><span class="ch" style="grid-column:span 3">Secondary</span>
+              <span class="rl">Default</span><span class="b"><i class="pl"></i>Label</span><span class="b">Label</span><span class="b ic"><i class="pl"></i></span><span class="b s"><i class="pl"></i>Label</span><span class="b s">Label</span><span class="b s ic"><i class="pl"></i></span>
+              <span class="rl">Hover</span><span class="b h"><i class="pl"></i>Label</span><span class="b h">Label</span><span class="b h ic"><i class="pl"></i></span><span class="b s h"><i class="pl"></i>Label</span><span class="b s h">Label</span><span class="b s h ic"><i class="pl"></i></span>
+              <span class="rl">Focus</span><span class="b f"><i class="pl"></i>Label</span><span class="b f">Label</span><span class="b f ic"><i class="pl"></i></span><span class="b s f"><i class="pl"></i>Label</span><span class="b s f">Label</span><span class="b s f ic"><i class="pl"></i></span>
+              <span class="rl">Pressed</span><span class="b x"><i class="pl"></i>Label</span><span class="b x">Label</span><span class="b x ic"><i class="pl"></i></span><span class="b s x"><i class="pl"></i>Label</span><span class="b s x">Label</span><span class="b s x ic"><i class="pl"></i></span>
+              <span class="rl">Disabled</span><span class="b d"><i class="pl"></i>Label</span><span class="b d">Label</span><span class="b d ic"><i class="pl"></i></span><span class="b s d"><i class="pl"></i>Label</span><span class="b s d">Label</span><span class="b s d ic"><i class="pl"></i></span>
+            </div></div>
+          </div>
+        </div></div>
+
+        <div role="tabpanel" id="p-in" aria-labelledby="t-in"><div class="ba">
+          <div><span class="lbl">Instances gathered</span>
+            <div class="ui" style="padding:0"><div class="inst">
+              <div class="r"><span>Add topic</span><span><span class="in" style="border-color:#bcd3d8"></span></span></div>
+              <div class="r"><span>Topic settings</span><span><span class="in" style="background:#f0f3f4;border-color:#e0e7e9;min-width:10rem"></span></span></div>
+              <div class="r"><span>Add resource</span><span><span class="in" style="border-radius:0"><span class="mg"></span>Search</span></span></div>
+              <div class="r"><span>Widgets</span><span><span class="in" style="min-width:3rem">20</span><span class="in" style="min-width:3rem;border-color:#a7cbd3">1</span></span></div>
+              <div class="r"><span>Activity settings</span><span><span class="in" style="min-width:3rem;background:#f8f9fa">80</span></span></div>
+              <div class="r"><span>New template</span><span><span class="in" style="border-width:0 0 1px;border-radius:0"></span></span></div>
+            </div></div>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div><span class="lbl">Resulting component set</span>
+            <div class="ui scroll"><div class="cset" style="--n:3">
+              <span></span><span class="ch">With label</span><span class="ch">Search</span><span class="ch">No label</span>
+              <span class="rl">Default</span><span class="fl"><span>Label</span><span class="in">Input text here.</span></span><span class="fl"><span>Label</span><span class="in"><span class="mg"></span>Input text here.</span></span><span class="in">Input text here.</span>
+              <span class="rl">Hover</span><span class="fl"><span>Label</span><span class="in h">Input text here.</span></span><span class="fl"><span>Label</span><span class="in h"><span class="mg"></span>Input text here.</span></span><span class="in h">Input text here.</span>
+              <span class="rl">Focus</span><span class="fl"><span>Label</span><span class="in f">Input text here.</span></span><span class="fl"><span>Label</span><span class="in f"><span class="mg"></span>Input text here.</span></span><span class="in f">Input text here.</span>
+              <span class="rl">Disabled</span><span class="fl"><span>Label</span><span class="in d">Input text here.</span></span><span class="fl"><span>Label</span><span class="in d"><span class="mg"></span>Input text here.</span></span><span class="in d">Input text here.</span>
+            </div></div>
+          </div>
+        </div></div>
+
+        <div role="tabpanel" id="p-dd" aria-labelledby="t-dd"><div class="ba">
+          <div><span class="lbl">Instances gathered</span>
+            <div class="ui" style="padding:0"><div class="inst">
+              <div class="r"><span>Templates</span><span><span class="in" style="min-width:3rem">All<i class="cv"></i></span><span class="in" style="min-width:3rem">All<i class="cv"></i></span></span></div>
+              <div class="r"><span>Activity</span><span><span class="b">Run TTS<i class="cv"></i></span></span></div>
+              <div class="r"><span>Scaffolding</span><span><span class="in" style="min-width:3.5rem;border-radius:0">None<i class="cv"></i></span></span></div>
+              <div class="r"><span>Sidebar</span><span><span style="font-size:.62rem;color:#3e6977">More <i class="cv"></i></span></span></div>
+              <div class="r"><span>Skill group</span><span><span class="b" style="background:#3f7aa3;border-color:#3f7aa3">Add Page<i class="cv"></i></span></span></div>
+              <div class="r"><span>Template list</span><span><span class="in" style="min-width:3rem;border-color:#cdcdcd">100<i class="cv"></i></span></span></div>
+            </div></div>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div><span class="lbl">Resulting component set</span>
+            <div class="ui scroll"><div class="cset" style="--n:5">
+              <span></span><span class="ch">Default</span><span class="ch">Hover</span><span class="ch">Focus</span><span class="ch">Pressed</span><span class="ch">Disabled</span>
+              <span class="rl">Primary</span><span class="b">Label<i class="cv"></i></span><span class="b h">Label<i class="cv"></i></span><span class="b f">Label<i class="cv"></i></span><span class="b x">Label<i class="cv"></i></span><span class="b d">Label<i class="cv"></i></span>
+              <span class="rl">With label</span><span class="fl"><span>Label</span><span class="b">Label<i class="cv"></i></span></span><span class="fl"><span>Label</span><span class="b h">Label<i class="cv"></i></span></span><span class="fl"><span>Label</span><span class="b f">Label<i class="cv"></i></span></span><span class="fl"><span>Label</span><span class="b x">Label<i class="cv"></i></span></span><span class="fl"><span>Label</span><span class="b d">Label<i class="cv"></i></span></span>
+              <span class="rl">Secondary</span><span class="b s">Label<i class="cv"></i></span><span class="b s h">Label<i class="cv"></i></span><span class="b s f">Label<i class="cv"></i></span><span class="b s x">Label<i class="cv"></i></span><span class="b s d">Label<i class="cv"></i></span>
+              <span class="rl">With label</span><span class="fl"><span class="cap">LABEL</span><span class="b s">Label<i class="cv"></i></span></span><span class="fl"><span class="cap">LABEL</span><span class="b s h">Label<i class="cv"></i></span></span><span class="fl"><span class="cap">LABEL</span><span class="b s f">Label<i class="cv"></i></span></span><span class="fl"><span class="cap">LABEL</span><span class="b s x">Label<i class="cv"></i></span></span><span class="fl"><span class="cap">LABEL</span><span class="b s d">Label<i class="cv"></i></span></span>
+            </div></div>
+          </div>
+        </div></div>
+      </div>
+      <figcaption>From scattered one-offs to a single set with every variant and state.</figcaption>
+    </figure>
+
+    <h3>Testing on real screens</h3>
+    <p>To make sure the pieces worked together, I rebuilt pages from both tools using only the new components. They became a reference for how finished screens should look.</p>
   </div></section>
 
-  <section aria-labelledby="out"><div class="panel read"><h2 id="out">The outcome</h2>
-    <p>The result was a centralized library of <b>50+ component sets</b> covering the authoring experience, which I then used as the foundation for platform design updates during my time as a UX Designer II.</p>
-    <ul>
-      <li><b>Easier for designers and developers.</b> Components are quick to find and apply, which shortens design and handoff.</li>
-      <li><b>More consistent updates.</b> The audit findings became guidelines for platform work. In the updates I designed as a UX Designer II, using the library and guidelines led to more consistent implementation.</li>
-      <li><b>Ready to grow.</b> The structure can be extended as the product changes.</li>
-    </ul>
-    <p>The components are now part of the Figma files designers hand off to engineers, which helps keep what gets built consistent and accurate.</p>
+  <!-- ===== OUTCOME ===== -->
+  <section aria-labelledby="out"><div class="read">
+    <span class="step">Outcome</span>
+    <h2 id="out">A shared foundation for the platform</h2>
+    <p class="lead">The library of 50+ component sets is now part of the Figma files designers hand off to engineers, so what gets built stays consistent with the design.</p>
+    <div class="cards3">
+      <div><b>Easier for designers and developers</b><p>Components are quick to find and apply, which speeds up design and handoff.</p></div>
+      <div><b>A more cohesive UI for authors</b><p>Authors get more consistent interactions and visual patterns from screen to screen.</p></div>
+      <div><b>Ready to scale</b><p>The file structure can grow as the product changes.</p></div>
+    </div>
   </div></section>
 
-  <section aria-labelledby="ref"><div class="panel read"><h2 id="ref">What I learned</h2>
-    <p><span class="todo">[ideas: What would you do differently? What was hardest about getting others to use the library? What did the audit teach you about how products drift?]</span></p>
-    <p>That experience led into early work on a shared design system for K-12 student-facing products, aimed at bringing them into closer alignment. <span class="todo">[describe outcome]</span></p>
+  <!-- ===== REFLECTION ===== -->
+  <section aria-labelledby="ref"><div class="read">
+    <span class="step">Reflection</span>
+    <h2 id="ref">What I took away</h2>
+    <div class="cards3">
+      <div><b>Consistency is a product decision</b><p>The audit showed how small one-off choices add up to a product that feels uneven. Laying them side by side gave PMs and engineers something concrete to act on.</p></div>
+      <div><b>Adoption beats perfection</b><p>Matching the live product instead of redesigning it got the library used right away. The bigger fixes followed as documented recommendations.</p></div>
+      <div><b>A foundation for what came next</b><p>The library and audit became the base for my work as a UX Designer II, where I went on to streamline 15+ author workflows.</p></div>
+    </div>
   </div></section>
 
-  <div class="next"><a href="index.html#work">← Back to all work</a><a href="mailto:you@yourdomain.com">Get in touch</a></div>
+  <div class="next"><a href="index.html#work">← Back to all work</a><a href="index.html#contact" data-u="hello" data-d="karlinamaya.com">Get in touch</a></div>
   <footer>© 2026 Karlina Maya</footer>
 </div>
 </main>

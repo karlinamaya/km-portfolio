@@ -11,6 +11,30 @@
   });
 })();
 
+// Email links: the address is split across data-u and data-d in the HTML so
+// spam bots that scrape page text don't find it; browsers put it back together.
+document.querySelectorAll('[data-u][data-d]').forEach(function (a) {
+  var m = a.dataset.u + '@' + a.dataset.d;
+  a.href = 'mailto:' + m;
+  if (!a.hasAttribute('data-show')) return;
+  a.textContent = m;
+
+  // The visible address copies itself on click and briefly says so.
+  // If copying isn't allowed, the click opens an email as usual.
+  if (!navigator.clipboard) return;
+  a.title = 'Click to copy';
+  var t;
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    navigator.clipboard.writeText(m).then(function () {
+      a.textContent = 'Copied to clipboard';
+      a.classList.add('copied');
+      clearTimeout(t);
+      t = setTimeout(function () { a.textContent = m; a.classList.remove('copied'); }, 1600);
+    }, function () { location.href = 'mailto:' + m; });
+  });
+});
+
 var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Fade project cards in as they scroll into view (home page)
@@ -93,4 +117,22 @@ document.querySelectorAll('.carousel').forEach(function (c) {
     }, 3500);
   }
   mark();
+});
+
+// Tabs (case study component sets). Without JavaScript every panel shows.
+document.querySelectorAll('.tabs').forEach(function (t) {
+  var tabs = t.querySelectorAll('[role=tab]'), panels = t.querySelectorAll('[role=tabpanel]');
+  function show(i) {
+    tabs.forEach(function (b, j) { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
+    panels.forEach(function (p, j) { p.hidden = i !== j; });
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { show(i); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (k) { var n = (i + k + tabs.length) % tabs.length; show(n); tabs[n].focus(); }
+    });
+  });
+  t.classList.add('tabbed');
+  show(0);
 });
