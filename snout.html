@@ -5,14 +5,25 @@
 <script>(function(){var s;try{s=localStorage.getItem('theme-v6')}catch(e){}var r=document.documentElement;r.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snout: An Animal Adoption App – Karlina Maya</title>
-<meta name="description" content="Case study: Snout, a fictional animal adoption app taken from concept to logo, personas, wireframes, landing page, and brand assets.">
+<meta name="description" content="Case study: Snout, a pet adoption app designed to take people from browsing to adoption in one place, plus its brand identity.">
+<!-- Link previews (LinkedIn, Slack, iMessage). EDIT ME: og:title/og:description are what the preview card shows. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karlina Maya">
+<meta property="og:title" content="Snout: an animal adoption app – Karlina Maya">
+<meta property="og:description" content="Case study: Snout, a pet adoption app designed to take people from browsing to adoption in one place, plus its brand identity.">
+<meta property="og:url" content="https://karlinamaya.com/snout.html">
+<meta property="og:image" content="https://karlinamaya.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The initials KM on a soft pastel gradient">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>👩🏻‍💻</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261215a">
 </head>
-<body class="case">
+<body class="case snout">
 <div class="progress" id="progress" aria-hidden="true"></div>
 <aside class="side">
   <div>
@@ -27,88 +38,299 @@
 
 <main>
 <div class="wrap">
+
+  <!-- =====================================================================
+       HOW TO EDIT THIS PAGE
+       - Yellow highlighted text (class="todo") is a placeholder: replace it with your own words or real findings.
+       - Boxes labelled "Placeholder" (class="ph") are spots for new screens/images: swap the whole <figure> for
+         <figure class="stage"><img src="images/snout-images-v1/your-file.png" alt="..."></figure>
+       - <template class="later"> blocks are unfinished sections hidden for launch. The browser doesn't show them.
+         To bring one back, fill it in and delete the <template ...> and </template> lines around it.
+       ===================================================================== -->
+
+  <!-- ===== HERO ===== -->
   <div class="hero">
-    <span class="kicker">Case study · Branding &amp; UI</span>
+    <span class="kicker">Case study · Mobile app · Brand</span>
     <h1>Snout: an animal adoption app</h1>
-    <p class="lede">A personal project taking an app from concept to brand, wireframes, and landing page.</p>
+    <p class="lede">Adopting a shelter pet often means juggling listings, separate applications and a lot of waiting. I designed Snout to take people from browsing to bringing a pet home in one place, along with the brand around it.</p>
     <dl class="meta">
-      <div><dt>Project</dt><dd>Personal project</dd></div>
-      <div><dt>Tools</dt><dd>Figma, Photoshop, Illustrator, After Effects</dd></div>
-      <div><dt>Deliverables</dt><dd>Logo, personas, wireframes, landing page, web logos, infographic, loading animation, web banners</dd></div>
+      <div><dt>Role</dt><dd>Designer (solo)</dd></div>
+      <div><dt>Type</dt><dd>Personal project</dd></div>
+      <!-- HIDDEN FOR LAUNCH: <div><dt>Timeline</dt><dd>Add timeline</dd></div> -->
+      <div><dt>Tools</dt><dd>Figma, Illustrator, Photoshop, After Effects</dd></div>
+      <div><dt>Scope</dt><dd>Research, UX flows, UI design, brand identity</dd></div>
     </dl>
-    <figure><img src="images/snout-images/snout-header1.png" alt="Snout Project Header"></figure>
+    <figure><img src="images/snout-final/hero.jpg?v=1" alt="Snout's final app screens: a phone showing Milo's pet profile and why he fits your lifestyle, flanked by the matches screen and the application status screen, with the Snout logo on a soft blue gradient" width="2160" height="1200"></figure>
   </div>
 
-  <section aria-labelledby="what"><div class="read">
-    <h2 id="what">What is Snout?</h2>
-    <p>I created Snout, a fictional animal adoption app, as a personal project to explore the design process from start to finish. Snout is a platform that connects users with local animal shelters. The app's main goal is to make the adoption process easier and more accessible for potential pet owners. I designed the app's logo, wireframes, landing page, and other visual assets to create a cohesive brand identity for Snout.</p>
-    <p>When designing the Snout logo, I aimed for simplicity, elegance, and cohesiveness to represent the care and unity of an animal shelter. This design became the foundation for Snout's brand identity.</p>
-    <figure class="stage"><img class="small" src="images/snout-images/snout-logo.png" alt="Logo Design"></figure>
+  <!-- ===== TL;DR ===== -->
+  <section aria-labelledby="tldr"><div class="read">
+    <h2 id="tldr" class="sr-only">Summary</h2>
+    <div class="tldr">
+      <div><b>Problem</b>Finding a pet, applying and hearing back usually happen in different places. The process is slow and easy to give up on.</div>
+      <div><b>What I did</b>Mapped the adoption journey, designed the core app flows end to end, and built the Snout brand.</div>
+      <!-- HIDDEN FOR LAUNCH: <div><b>Outcome</b>One line on the result, e.g. what testing showed or the main thing the design fixes.</div> -->
+    </div>
   </div></section>
 
-  <section aria-labelledby="personas"><div class="read">
-    <h2 id="personas">Personas</h2>
-    <p>Understanding the target audience is essential for any successful design project. I developed three user personas to better understand what a potential user base for Snout would look like. These personas helped shape the design direction.</p>
-    <figure class="stage carousel" aria-roledescription="carousel" aria-label="Persona">
-      <div class="track" tabindex="0">
-        <div class="slide"><img src="images/snout-images/madison-1_orig.png" alt="Madison Persona"></div>
-        <div class="slide"><img src="images/snout-images/april-2_orig.png" alt="April Persona" loading="lazy"></div>
-        <div class="slide"><img src="images/snout-images/theo-3_orig.png" alt="Theo Persona" loading="lazy"></div>
-      </div>
-      <div class="ctrl"><button type="button" class="prev" aria-label="Previous persona">←</button><div class="dots"></div><button type="button" class="next-slide" aria-label="Next persona">→</button></div>
+  <!-- ===== PROBLEM ===== -->
+  <section aria-labelledby="problem"><div class="read">
+    <span class="step">Problem</span>
+    <h2 id="problem">Adopting a pet is harder than it should be</h2>
+    <p class="lead">People who want to adopt often bounce between listing sites and individual shelter websites. Each shelter has its own application, and once it's sent there's little sign of what happens next.</p>
+    <!-- HIDDEN FOR LAUNCH (EDIT ME): back this up with what your research found (a quote, a number, a pattern):
+         <p>Add 1–2 sentences from your research: what makes people stall or give up?</p> -->
+    <div class="callout"><b>Design question</b>How might we help people find the right pet and get through adoption without losing momentum?</div>
+  </div></section>
+
+  <!-- ===== RESEARCH: PROTO-PERSONAS ===== -->
+  <section aria-labelledby="research"><div class="read">
+    <span class="step">Research</span>
+    <h2 id="research">Who Snout is for</h2>
+    <p class="lead">To start, I created proto-personas based on online research into how people adopt. They're built on assumptions, so they gave me a starting point to design and test against rather than final answers. Two adopters shaped the app's core flow.</p>
+    <!-- EDIT ME: persona cards. Photos are cropped from the original persona slides (images/snout-images-v1/). -->
+    <figure>
+      <div class="stage fig"><div class="personas">
+        <article class="sheet persona">
+          <header><img src="images/snout-personas/april.jpg" alt="" width="160" height="160" loading="lazy"><div><h3>April</h3><span class="tag">The quiet thinker</span></div></header>
+          <p class="sit">Lives alone in Seattle and works long days as a software developer. Her friends talked her into adopting.</p>
+          <div class="row"><span class="tag">Looking for</span><p>An older, calm cat that's hypoallergenic and low-maintenance.</p></div>
+          <div class="row"><span class="tag">Frustration</span><p>Listings rarely say whether a cat suits allergies or a quiet home, so she has to message shelters one by one to find out.</p></div>
+          <a class="leads" href="#d1">Leads to decision 1 ↓</a>
+        </article>
+        <article class="sheet persona">
+          <header><img src="images/snout-personas/madison.jpg" alt="" width="160" height="160" loading="lazy"><div><h3>Madison</h3><span class="tag">The social butterfly</span></div></header>
+          <p class="sit">Just moved into an apartment in Los Angeles for a new job and wants company at home.</p>
+          <div class="row"><span class="tag">Looking for</span><p>A small, active dog from a shelter close to her apartment.</p></div>
+          <div class="row"><span class="tag">Frustration</span><p>She filled out a long form for each shelter she applied to, then heard nothing back for weeks.</p></div>
+          <a class="leads" href="#d2">Leads to decisions 2 and 3 ↓</a>
+        </article>
+      </div></div>
+      <figcaption>Proto-personas for two adopters. A third persona, a shelter owner, is outside this case study's scope.</figcaption>
     </figure>
   </div></section>
 
-  <section aria-labelledby="wire"><div class="read">
-    <h2 id="wire">Wireframes</h2>
-    <p>With the intent of turning ideas into tangible designs, I created wireframes that evolved from the initial concept. These wireframes focus on the intended user flow for the Snout app, guiding the user through a seamless experience. Through a series of iterations, I refined the interaction flow to ensure it would be intuitive, clear, and easy to navigate for users across different scenarios.</p>
-    <figure class="stage"><img src="images/snout-images/app-wireframe.png" alt="Wireframes"></figure>
-    <p>Additionally, I created landing page wireframes designed for desktop, tablet, and smartphone devices. These wireframes are tailored to each screen size, ensuring a cohesive design that adapts to various platforms.</p>
-    <figure class="stage carousel" aria-roledescription="carousel" aria-label="Landing page frame">
-      <div class="track" tabindex="0">
-        <div class="slide"><img src="images/snout-images/landing-frame-1920_orig.webp" alt="Landing Frame 1920" loading="lazy"></div>
-        <div class="slide"><img src="images/snout-images/landing-frame-900_orig.webp" alt="Landing Frame 900" loading="lazy"></div>
-        <div class="slide"><img src="images/snout-images/landing-frame-480_orig.jpg" alt="Landing Frame 480" loading="lazy"></div>
-      </div>
-      <div class="ctrl"><button type="button" class="prev" aria-label="Previous frame">←</button><div class="dots"></div><button type="button" class="next-slide" aria-label="Next frame">→</button></div>
+<template class="later"><!-- HIDDEN FOR LAUNCH: competitive audit + interviews, for later -->
+  <!-- ===== RESEARCH (audit + interviews) ===== -->
+  <section aria-labelledby="research-audit"><div class="read">
+    <span class="step">Research</span>
+    <h2 id="research-audit">Where today's options fall short</h2>
+    <p class="lead">I looked at how people search for and apply to adopt a pet today, and talked to people who had recently adopted.</p>
+
+    <h3>Competitive audit</h3>
+    <!-- EDIT ME: swap in the services you compare, and fill each cell with ✓, ✕ or a short note. -->
+    <figure>
+      <div class="stage fig"><div class="sheet audit-wrap">
+        <table class="audit">
+          <thead><tr><th scope="col">What matters</th><th scope="col">Listing site A</th><th scope="col">Listing site B</th><th scope="col">Shelter website</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Filter by lifestyle (home, kids, other pets)</th><td class="todo-c">?</td><td class="todo-c">?</td><td class="todo-c">?</td></tr>
+            <tr><th scope="row">Apply without leaving the app</th><td class="todo-c">?</td><td class="todo-c">?</td><td class="todo-c">?</td></tr>
+            <tr><th scope="row">Reuse one application across shelters</th><td class="todo-c">?</td><td class="todo-c">?</td><td class="todo-c">?</td></tr>
+            <tr><th scope="row">See where your application stands</th><td class="todo-c">?</td><td class="todo-c">?</td><td class="todo-c">?</td></tr>
+            <tr><th scope="row">Message the shelter directly</th><td class="todo-c">?</td><td class="todo-c">?</td><td class="todo-c">?</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+      <figcaption>How existing adoption services compare on the things that matter most. <span class="todo">Fill in after the audit.</span></figcaption>
+    </figure>
+
+    <h3>What I heard</h3>
+    <!-- EDIT ME: 3 real insights from conversations with people who adopted. Keep each one short. -->
+    <ul class="insights">
+      <li><b>01</b><span class="todo">Insight from interviews, e.g. what people found frustrating while searching</span></li>
+      <li><b>02</b><span class="todo">Insight about applying</span></li>
+      <li><b>03</b><span class="todo">Insight about waiting to hear back</span></li>
+    </ul>
+  </div></section>
+
+</template>
+
+  <!-- ===== GOALS ===== -->
+  <section aria-labelledby="goals"><div class="read">
+    <span class="step">Goals</span>
+    <h2 id="goals">Three things Snout needed to do well</h2>
+    <ol class="goals">
+      <li><a href="#d1"><b>1</b><span>Help people find a pet that fits their life</span><small>Decision 1 ↓</small></a></li>
+      <li><a href="#d2"><b>2</b><span>Make applying quick, and only once</span><small>Decision 2 ↓</small></a></li>
+      <li><a href="#d3"><b>3</b><span>Keep people informed after they apply</span><small>Decision 3 ↓</small></a></li>
+    </ol>
+  </div></section>
+
+  <!-- ===== FLOW ===== -->
+  <section aria-labelledby="flow"><div class="read">
+    <span class="step">Flow</span>
+    <h2 id="flow">Mapping the adoption journey</h2>
+    <p class="lead">I mapped the full path from first browse to adoption day, then focused on the three steps that decide whether an adoption actually happens.</p>
+    <figure>
+      <div class="stage fig"><div class="flow" role="img" aria-label="Snout's adoption flow: discover pets, check the match, view the profile, apply, then track the application.">
+        <div class="node tool"><span class="tag">Step 1</span><b>Discover</b><span class="sub">Browse pets from nearby shelters</span></div>
+        <span class="arr">→</span>
+        <div class="node tool"><span class="tag">Step 2</span><b>Match</b><span class="sub">Filter by home, schedule and family</span><div class="chips acc"><i>Goal 1</i></div></div>
+        <span class="arr">→</span>
+        <div class="node tool"><span class="tag">Step 3</span><b>Apply</b><span class="sub">One profile, sent in a tap</span><div class="chips acc"><i>Goal 2</i></div></div>
+        <span class="arr">→</span>
+        <div class="node tool"><span class="tag">Step 4</span><b>Track</b><span class="sub">Status updates and shelter chat</span><div class="chips acc"><i>Goal 3</i></div></div>
+        <span class="tag note">Each step after discovery serves one of the three goals</span>
+      </div></div>
+      <figcaption>The core adoption flow in Snout.</figcaption>
+    </figure>
+    <p>I wireframed the flow step by step, so each screen answers one question someone has on the way to adopting.</p>
+    <!-- Lo-fi wireframes from Figma. The old wireframe image is still in images/snout-images-v1/app-wireframe.png. -->
+    <figure>
+      <div class="stage fig"><div class="wf">
+        <!-- EDIT ME: wireframes exported from the Snout Figma file (images/snout-wireframes/, PNG at 2x). Re-export a frame under the same name to update it.
+             Layout: two rows of 6 columns. Each .wf-grp is one step; --n is how many screens it has. -->
+        <div class="wf-line">
+        <div class="wf-grp" style="--n:1">
+          <div class="wf-lbl"><span class="tag">Step 1</span><b>Discover</b></div>
+          <figure class="lf"><img src="images/snout-wireframes/01-home-feed.png" alt="Home feed wireframe: 'Find a pet' title, a search bar and pet cards for Milo and Juniper" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Home feed</figcaption></figure>
+        </div>
+        <div class="wf-grp" style="--n:3">
+          <div class="wf-lbl"><span class="tag">Step 2</span><b>Match</b><span class="chips acc"><i>Goal 1</i></span></div>
+          <figure class="lf"><i class="wf-n">1</i><img src="images/snout-wireframes/02-lifestyle.png" alt="Lifestyle questions wireframe: 'Your lifestyle' title, three answer options and a Continue button" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Lifestyle</figcaption></figure>
+          <figure class="lf"><img src="images/snout-wireframes/03-results.png" alt="Results wireframe: 'Your matches' with two pet photo cards, each tagged 'Good fit'" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Results</figcaption></figure>
+          <figure class="lf"><img src="images/snout-wireframes/04-pet-profile.png" alt="Pet profile wireframe: photo, the name Milo, a 'Good fit' tag, description lines and an Apply button" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Pet profile</figcaption></figure>
+        </div>
+        <div class="wf-side">
+          <ol class="wf-notes">
+            <li><i class="wf-n">1</i>A few lifestyle questions up front power the “good fit” tags.</li>
+            <li><i class="wf-n">2</i>People can browse freely; an account is only needed to apply.</li>
+            <li><i class="wf-n">3</i>Status and shelter messages live in one place.</li>
+          </ol>
+        </div>
+        </div>
+        <div class="wf-line">
+        <div class="wf-grp" style="--n:4">
+          <div class="wf-lbl"><span class="tag">Step 3</span><b>Apply</b><span class="chips acc"><i>Goal 2</i></span></div>
+          <figure class="lf"><i class="wf-n">2</i><img src="images/snout-wireframes/05-sign-up.png" alt="Sign-up wireframe: 'Create account' with three fields and a Sign up button" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Sign up</figcaption></figure>
+          <figure class="lf"><img src="images/snout-wireframes/06-adoption-profile.png" alt="Adoption profile wireframe: 'Your profile' with three fields and a Save button" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Profile</figcaption></figure>
+          <figure class="lf"><img src="images/snout-wireframes/07-review.png" alt="Review wireframe: a summary card of the application and a Send button" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Review</figcaption></figure>
+          <figure class="lf"><img src="images/snout-wireframes/08-sent.png" alt="Confirmation wireframe: a check mark, 'Application sent' and a Track button" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Sent</figcaption></figure>
+        </div>
+        <div class="wf-grp" style="--n:2">
+          <div class="wf-lbl"><span class="tag">Step 4</span><b>Track</b><span class="chips acc"><i>Goal 3</i></span></div>
+          <figure class="lf"><img src="images/snout-wireframes/09-applications.png" alt="Applications wireframe: a card for Milo with a 'Reviewed' status" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Applications</figcaption></figure>
+          <figure class="lf"><i class="wf-n">3</i><img src="images/snout-wireframes/10-application-detail.png" alt="Application detail wireframe: status steps Sent, Reviewed, Meeting, Approved, a message area and a Message button" width="480" height="940" loading="lazy"><figcaption class="lf-cap">Status</figcaption></figure>
+        </div>
+        </div>
+      </div></div>
+      <figcaption>Lo-fi wireframes for the core adoption flow.</figcaption>
     </figure>
   </div></section>
 
-  <section aria-labelledby="landing"><div class="read">
-    <h2 id="landing">Landing Page</h2>
-    <p>Once I had established a framework for Snout, I moved on to creating high-fidelity designs of the landing page. My goal was to highlight the main mission of Snout and showcase a glimpse of the app's UI. Using Snout's logo as a framework for the surrounding brand, I focused on minimalism and cohesiveness in my design and content writing.</p>
-    <figure class="stage"><img src="images/snout-images/snout-landing.png" alt="Landing Page" loading="lazy"></figure>
+  <!-- ===== KEY DECISIONS ===== -->
+  <section aria-labelledby="decisions"><div class="read">
+    <span class="step">Key decisions</span>
+    <h2 id="decisions">Designing the parts that matter most</h2>
+    <!-- EDIT ME: each decision = what you chose, what you considered instead, and why.
+         Screens are hi-fi exports from the Snout Figma file ("Hi-fi drafts" page, PNG at 2x) in images/snout-final/. Re-export under the same name to update. -->
+
+    <div class="decision" id="d1">
+      <span class="dn">01</span>
+      <h3>Search by lifestyle, not just breed</h3>
+      <p>Most people don't start with a breed in mind. They start with their situation: an apartment, kids, another pet, a busy schedule. The filters lead with those questions, and each pet profile shows how well it fits.</p>
+      <figure class="stage detail"><img src="images/snout-final/d1-lifestyle-match.png?v=3" alt="Close-up of the matches screen: results based on Apartment, Quiet home and Allergies, with Milo and Juniper each tagged Good fit" width="796" height="660" loading="lazy"></figure>
+    </div>
+
+    <div class="decision" id="d2">
+      <span class="dn">02</span>
+      <h3>One adoption profile for every shelter</h3>
+      <p>Instead of filling out a new form for each shelter, people answer the common questions once. Applying to a pet then sends that profile, with room for anything the shelter asks in addition.</p>
+      <figure class="stage detail"><img src="images/snout-final/d2-one-profile.png?v=3" alt="Close-up of the adoption profile: Applying for Milo at Happy Tails Rescue, marked Ready, with saved answers for home and who lives with you" width="796" height="604" loading="lazy"></figure>
+    </div>
+
+    <div class="decision" id="d3">
+      <span class="dn">03</span>
+      <h3>Always know where you stand</h3>
+      <p>After applying, a simple tracker shows each step: sent, reviewed, meet-and-greet, approved. Messages with the shelter live alongside it, so there's one place to check.</p>
+      <figure class="stage detail"><img src="images/snout-final/d3-status-tracker.png?v=3" alt="Close-up of the application status tracker: Sent and Reviewed are checked, Meet and greet is the current step, Approved is next" width="796" height="676" loading="lazy"></figure>
+    </div>
   </div></section>
 
-  <section aria-labelledby="logos"><div class="read">
-    <h2 id="logos">Sample Web Logos</h2>
-    <p>Along with the wireframes representing Snout's structure, I created potential web logos for the app. Snout's purpose is to provide a service that allows you to not only adopt animals, but it has the potential to allow users to shop for supplies and get in touch with local veterinarians as well. In order to account for the all-encompassing nature of Snout, I designed a variety of web logos that could be incorporated into the app's UI.</p>
-    <figure class="stage"><img class="small" src="images/snout-images/web-logos1.png" alt="Web Logos" loading="lazy"></figure>
+  <!-- ===== FINAL DESIGNS ===== -->
+  <section aria-labelledby="final"><div class="read">
+    <span class="step">Final designs</span>
+    <h2 id="final">Snout, end to end</h2>
+    <p class="lead">The final screens bring the core flow together in Snout's soft, friendly visual style: finding a match, applying with one profile and tracking the application.</p>
+    <figure>
+      <div class="stage"><div class="phones">
+        <figure><img src="images/snout-final/01-matches.png?v=3" alt="Your matches screen" width="780" height="1688" loading="lazy"><figcaption>Match</figcaption></figure>
+        <figure><img src="images/snout-final/02-adoption-profile.png?v=3" alt="Adoption profile screen" width="780" height="1688" loading="lazy"><figcaption>Apply</figcaption></figure>
+        <figure><img src="images/snout-final/03-application-status.png?v=3" alt="Application status screen" width="780" height="1688" loading="lazy"><figcaption>Track</figcaption></figure>
+      </div></div>
+    </figure>
+    <p>The landing page introduces Snout and gives a first look at the app.</p>
+    <figure class="stage"><img src="images/snout-final/landing-page.jpg?v=4" alt="Snout landing page: the headline 'Meet your new best friend.' with Get the app and See how it works buttons, above three phones showing matches, Milo's pet profile and his application status" width="2560" height="1600" loading="lazy"></figure>
   </div></section>
 
-  <section aria-labelledby="info"><div class="read">
-    <h2 id="info">Infographic</h2>
-    <p>Infographics are a great way to convey information in a compact and direct manner, so I took this opportunity to share the key features of Snout. I wanted to express that Snout is not simply an adoption app - it contains a variety of functions that are necessary to new and current pet owners.</p>
-    <p>For the design, I utilized my previously made web logos to represent each key point. I stayed true to Snout's branding style, maintaining a clean and minimal look that is still fully expressive.</p>
-    <figure class="stage"><img class="tall" src="images/snout-images/infographic-snout.png" alt="Infographic" loading="lazy"></figure>
+<template class="later"><!-- HIDDEN FOR LAUNCH: move this section out of <template> once it is filled in -->
+  <!-- ===== TESTING (optional) ===== -->
+  <!-- EDIT ME: if you run a quick usability test, fill this in. If not, delete this whole section. -->
+  <section aria-labelledby="testing"><div class="read">
+    <span class="step">Testing</span>
+    <h2 id="testing">What testing changed</h2>
+    <p><span class="todo">Who you tested with (e.g. 5 people), the tasks you gave them, and 2–3 things you changed because of it.</span></p>
   </div></section>
 
-  <section aria-labelledby="loading"><div class="read">
-    <h2 id="loading">Animated Loading Screen</h2>
-    <p>Even the smallest design details matter. To make the user experience smoother, I created an animated loading screen that could be implemented into the app for a pleasant transition during loading time. This screen was designed to match the brand's look and feel, making a strong first impression.</p>
-    <figure class="stage"><iframe src="https://drive.google.com/file/d/1aEp9lOtbSSomS1qNDalevtdGynAmQyc5/preview" title="Snout animated loading screen" allow="autoplay" loading="lazy"></iframe></figure>
+</template>
+
+  <!-- ===== BRAND ===== -->
+  <section aria-labelledby="brand"><div class="read">
+    <span class="step">Brand</span>
+    <h2 id="brand">A brand that feels warm and trustworthy</h2>
+    <p class="lead">The logo joins a dog and a cat in a single continuous line, a nod to the care and companionship at the heart of adoption. Everything else grows from it: soft blue gradients, clean geometric type (Montserrat) and simple line icons.</p>
+    <figure>
+      <div class="stage fig brand">
+        <div class="sheet brand-logo"><img src="images/snout-images-v1/snout-logo.png" alt="Snout logo: a dog and a cat drawn in one continuous line"></div>
+        <div class="sheet brand-colors">
+          <span class="tag">Color</span>
+          <!-- colors sampled from the Snout assets -->
+          <ul class="swatches">
+            <li><i style="background:#7290fe"></i>Periwinkle<span>#7290FE</span></li>
+            <li><i style="background:#67aefc"></i>Sky<span>#67AEFC</span></li>
+            <li><i style="background:#82e6f2"></i>Aqua<span>#82E6F2</span></li>
+            <li><i style="background:#1e1e1e"></i>Ink<span>#1E1E1E</span></li>
+          </ul>
+        </div>
+        <div class="sheet brand-type">
+          <span class="tag">Type · Montserrat</span>
+          <span class="aa" aria-hidden="true">Aa</span>
+          <span class="wts"><span style="font-weight:300">Light</span><span style="font-weight:400">Regular</span><span style="font-weight:600">Semibold</span><span style="font-weight:700">Bold</span></span>
+          <span class="smp">Meet your new best friend.</span>
+        </div>
+        <div class="sheet brand-icons">
+          <span class="tag">Icons</span>
+          <img src="images/snout-images-v1/web-logos1.png" alt="Sixteen line icons: heart, profile, home, edit, filters, message, paw, cart, vet kit, pet food, dog, cat, settings, location, toys and pet shop" loading="lazy">
+        </div>
+      </div>
+      <figcaption>Logo, colors, type and the icon set used across the app.</figcaption>
+    </figure>
+
+    <h3>Brand in use</h3>
+    <p>I carried the brand into marketing pieces: an infographic of Snout's key features, an animated loading screen, and a set of web banners in standard ad sizes.</p>
+    <div class="gallery">
+      <figure class="stage"><img src="images/snout-images-v1/web-banners.jpg" alt="Snout web banners in eleven sizes, each with 'meet your new best friend' and the logo" loading="lazy"><figcaption>Web banners</figcaption></figure>
+      <figure class="stage"><img class="tall" src="images/snout-final/infographic.png?v=2" alt="Snout feature infographic: under the title Snout, meet your new best friend, a timeline of five features: match pets by your home, schedule and needs; locate shelters on a map; apply with one adoption profile; message shelters directly; and track where your application stands" width="1200" height="3000" loading="lazy"><figcaption>Feature infographic</figcaption></figure>
+      <figure class="stage"><iframe src="https://drive.google.com/file/d/1aEp9lOtbSSomS1qNDalevtdGynAmQyc5/preview" title="Snout animated loading screen" allow="autoplay" loading="lazy"></iframe><figcaption>Animated loading screen</figcaption></figure>
+    </div>
   </div></section>
 
-  <section aria-labelledby="banners"><div class="read">
-    <h2 id="banners">Web Banners</h2>
-    <p>For the last project of my journey with Snout, I created a web banner design and adjusted it to fit multiple dimensions. The main challenge I had during the early stages of this design was determining how to best incorporate Snout's brand while also producing a design that would stand out enough in its own right to gain traction amidst the digital noise. After a series of brainstorming different ideas, I was able to come up with a design that I felt adhered to the Snout style and was eye-catching as well.</p>
-    <figure class="stage"><img src="images/snout-images/web-banners.jpg" alt="Web Banners" loading="lazy"></figure>
+  <!-- ===== REFLECTION ===== -->
+  <section aria-labelledby="reflect"><div class="read">
+    <span class="step">Reflection</span>
+    <h2 id="reflect">What I'd do next</h2>
+    <!-- EDIT ME: a third point (something you learned) could go here later -->
+    <ul>
+      <li><b>Test the flows with real adopters.</b> I'd run usability tests with people who are looking to adopt or have recently adopted to see where the flow feels smooth and where it still slows them down.</li>
+      <li><b>Design the shelter side.</b> Snout is only useful if people have plenty of pets nearby to choose from. Otherwise, they'll skip the app and go straight to a shelter's website. Next, I'd design and test the onboarding flow for shelter owners, making it quick and easy to join so more of them come on board.</li>
+    </ul>
   </div></section>
 
   <div class="next"><a href="index.html#work">← Back to all work</a><a href="index.html#contact" data-u="hello" data-d="karlinamaya.com">Get in touch</a></div>
   <footer>© 2026 Karlina Maya</footer>
 </div>
 </main>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261214a"></script>
 </body>
 </html>

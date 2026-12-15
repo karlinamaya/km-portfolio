@@ -121,7 +121,7 @@ document.querySelectorAll('.carousel').forEach(function (c) {
   ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { c.addEventListener(ev, function () { paused = true; }, { passive: true }); });
   ['mouseleave', 'focusout'].forEach(function (ev) { c.addEventListener(ev, function () { paused = false; }); });
 
-  if (!reduceMotion) {
+  if (!reduceMotion && !c.hasAttribute('data-manual')) {
     timer = setInterval(function () {
       if (!paused && !document.hidden) go(index + 1);
     }, 3500);
