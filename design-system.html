@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <script>(function(){var s;try{s=localStorage.getItem('theme-v6')}catch(e){}var r=document.documentElement;r.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building a Design System from Scratch – Karlina Maya</title>
-<meta name="description" content="Case study: how I audited two internal K-12 authoring tools and built a 50+ component Figma design library.">
+<title>Building a design system for a K-12 authoring platform – Karlina Maya</title>
+<meta name="description" content="Case study: how I audited the UI of an internal K-12 authoring platform, standardized its components and built a shared Figma library of 50+ component sets.">
 <!-- Link previews (LinkedIn, Slack, iMessage). EDIT ME: og:title/og:description are what the preview card shows. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karlina Maya">
-<meta property="og:title" content="Building a design system from scratch – Karlina Maya">
-<meta property="og:description" content="Case study: how I audited two internal K-12 authoring tools and built a 50+ component Figma design library.">
+<meta property="og:title" content="Building a design system for a K-12 authoring platform – Karlina Maya">
+<meta property="og:description" content="Case study: how I audited the UI of an internal K-12 authoring platform, standardized its components and built a shared Figma library of 50+ component sets.">
 <meta property="og:url" content="https://karlinamaya.com/design-system.html">
-<meta property="og:image" content="https://karlinamaya.com/images/share.jpg">
+<meta property="og:image" content="https://karlinamaya.com/images/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The initials KM on a soft pastel gradient">
+<meta property="og:image:alt" content="Karlina Maya, UX designer who makes complex tools feel simple, on a soft pastel gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>👩🏻‍💻</text></svg>">
-<link rel="stylesheet" href="css/site.css?v=20261215a">
+<link rel="stylesheet" href="css/site.css?v=20261215l">
 </head>
 <body class="case">
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -42,28 +42,27 @@
   <!-- ===== HERO ===== -->
   <div class="hero">
     <span class="kicker">Case study · Design systems</span>
-    <h1>Building a design system from scratch</h1>
-    <p class="lede">The internal tools used to build K-12 lessons had no shared components or design standards. I audited them, documented every inconsistency, and built the platform's first design library.</p>
+    <h1>Building a design system for a <span class="nowrap">K-12</span> authoring platform</h1>
+    <p class="lede">The internal tools used to build K-12 lessons had grown without standardized components or a shared library. I audited them, documented the inconsistencies and built the platform's first design library.</p>
     <div class="stats">
+      <div><b>42</b><span>different colors in use, with no shared palette</span></div>
       <div><b>50+</b><span>component sets built in Figma</span></div>
-      <div><b>42</b><span>colors found in use across the platform</span></div>
-      <div><b>2</b><span>authoring tools audited end to end</span></div>
     </div>
     <dl class="meta">
       <div><dt>Role</dt><dd>UX Design Intern</dd></div>
-      <div><dt>Company</dt><dd>McGraw Hill, School (K-12)</dd></div>
+      <div><dt>Company</dt><dd>McGraw Hill</dd></div>
       <div><dt>Timeline</dt><dd>Jun – Dec 2025</dd></div>
       <div><dt>Worked with</dt><dd>UX manager, designers, PMs, engineers</dd></div>
       <div><dt>Tools</dt><dd>Figma</dd></div>
     </dl>
-    <p class="note"><b>About the visuals:</b> this is internal software, so screens are recreated and product names are left out. The findings and components are real.</p>
+    <p class="note"><b>About the visuals:</b> this is internal software, so every visual here is a simplified recreation. Labels, content and some details have been changed or left out, but the patterns and findings reflect the real work.</p>
   </div>
 
   <!-- ===== CONTEXT ===== -->
   <section aria-labelledby="ctx"><div class="read">
     <span class="step">Context</span>
     <h2 id="ctx">No source of truth for design</h2>
-    <p class="lead">Authors build digital lessons in two connected tools. Many teams worked across them, but there were no shared design standards or components to build from. Each team solved the same UI problems its own way, so buttons, inputs and colors drifted apart, and designers copied elements from live screens.</p>
+    <p class="lead">Authors build digital lessons in two connected tools. Many teams worked across them, but there were no design standards or standardized components to build from. Each team solved the same UI problems its own way, so buttons, inputs and colors drifted apart, and designers copied elements from live screens.</p>
     <figure>
       <div class="stage fig"><div class="flow" role="img" aria-label="The template authoring tool combines widgets into templates. The course authoring tool uses those templates to build activity pages.">
         <div class="node tool"><span class="tag">Tool 1</span><b>Template authoring tool</b><span class="sub">Combines widgets into templates</span><div class="chips acc"><i>Text</i><i>Image</i><i>Multiple choice</i></div></div>
@@ -73,7 +72,7 @@
         <div class="node tool"><span class="tag">Tool 2</span><b>Course authoring tool</b><span class="sub">Fills templates with lesson content</span><div class="chips acc"><i>Content</i><i>Pages</i></div></div>
         <span class="arr">→</span>
         <div class="node out"><span class="tag">Output</span><b>Activity pages</b><span class="sub">What students see</span><div class="pages"><i></i><i></i><i></i></div></div>
-        <span class="tag note">No shared components or design standards across either tool</span>
+        <span class="tag note">No standardized components or design standards across either tool</span>
       </div></div>
       <figcaption>How the two authoring tools connect.</figcaption>
     </figure>
@@ -117,7 +116,7 @@
               <div class="r"><span>Widget<br>Settings</span><span><span class="b" style="width:100%;justify-content:center">Edit</span></span></div>
               <div class="r"><span>Image<br>widget</span><span><span class="b"><i class="pl"></i>Add Image</span><span class="b s"><i class="pl"></i>Add Image</span></span></div>
               <div class="r"><span>Import<br>panel</span><span><span class="b" style="background:#3e6977;border-color:#3e6977">Upload CSV</span><span class="b ic s"><i class="pl"></i></span></span></div>
-              <div class="r"><span>Passage<br>editor</span><span><span class="b" style="background:#2f6fde;border-color:#2f6fde;border-radius:3px">Apply</span><span class="b s" style="color:#1f2a2e;border-color:#cdcdcd">Delete</span><span class="b s" style="color:#1f2a2e;border-color:#cdcdcd">Close</span></span></div>
+              <div class="r"><span>Text<br>editor</span><span><span class="b" style="background:#2f6fde;border-color:#2f6fde;border-radius:3px">Apply</span><span class="b s" style="color:#1f2a2e;border-color:#cdcdcd">Delete</span><span class="b s" style="color:#1f2a2e;border-color:#cdcdcd">Close</span></span></div>
               <div class="r"><span>Template<br>list</span><span><span class="b ic"><i class="pl"></i></span><span class="b s">Preview</span></span></div>
             </div>
           </div>
@@ -137,179 +136,32 @@
     <h3>Spacing and icons</h3>
     <p>Buttons touched with no margin between them, and the same idea used different icons.</p>
     <figure>
-      <div class="stage fig"><div class="duo">
-        <div>
-          <span class="lbl">Lack of margins</span>
-          <div class="ui" style="display:grid;gap:1.1rem;justify-items:start">
-            <span class="spot tight"><span class="b s" style="border-radius:4px 0 0 4px">cancel</span><span class="b" style="border-radius:0 4px 4px 0">add</span></span>
-            <span class="spot" style="gap:0"><span class="b s ic" style="border-radius:4px 0 0 4px">▢</span><span class="b s ic" style="border-radius:0 4px 4px 0">▤</span></span>
-            <span class="note">Buttons placed edge to edge, with no spacing between actions.</span>
-          </div>
-        </div>
-        <div>
-          <span class="lbl">Inconsistent icons</span>
-          <div class="ui" style="display:grid;gap:1rem">
-            <div class="row-i">
-              <span><span class="cb" style="background:#3e6977;border-radius:4px"></span><span class="hex">Checkbox A</span></span>
-              <span><span class="cb" style="background:#fff;color:#1f2a2e;box-shadow:inset 0 0 0 1.5px #1f2a2e;border-radius:1px"></span><span class="hex">Checkbox B</span></span>
-              <span><span class="cb" style="background:#2f6fde;border-radius:3px"></span><span class="hex">Checkbox C</span></span>
-            </div>
-            <div class="row-i">
-              <span><span class="ii">i</span><span class="hex">Info A</span></span>
-              <span><span class="ii bx">i</span><span class="hex">Info B</span></span>
-              <span><span class="ii dk">i</span><span class="hex">Info C</span></span>
-            </div>
-            <span class="note">Three checkbox styles and three info icons, plus tooltips that were blank or repeated the label.</span>
-          </div>
-        </div>
-      </div></div>
+      <div class="stage fig"><a class="art-link" href="images/ds-artifacts/audit-spacing-icons.png?v=2" target="_blank" rel="noopener"><img class="art" src="images/ds-artifacts/audit-spacing-icons.png?v=2" alt="Two pairs of buttons placed edge to edge with no space between them, next to three different checkbox styles and three different info icons." width="1440" height="598" loading="lazy"></a></div>
       <figcaption>Small mismatches like these add up across hundreds of screens.</figcaption>
     </figure>
 
     <h3>Modals</h3>
     <p>I defined what a standard modal looked like, then annotated every modal that broke from it.</p>
     <figure>
-      <div class="stage fig"><div class="duo">
-        <div>
-          <span class="lbl">Standard modal</span>
-          <div class="ui">
-            <div style="display:flex;align-items:center;gap:.4rem;margin-bottom:.7rem"><span class="b"><i class="pl"></i>Add Topic</span><span class="pin">1</span></div>
-            <div class="mdl">
-              <div class="mh">Add Topic</div>
-              <div class="mb"><span>Topic * <span class="pin">2</span></span><div class="fd"></div><span>Description</span><div class="fd ta"></div></div>
-              <div class="mf"><span class="pin">3</span><span class="b s">Cancel</span><span class="b d">Save</span></div>
-            </div>
-            <div class="legend">
-              <span><span class="pin">1</span>The header matches the button that opens it</span>
-              <span><span class="pin">2</span>Input labels use regular weight</span>
-              <span><span class="pin">3</span>Actions are Cancel, then Save or Confirm</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <span class="lbl">Inconsistencies</span>
-          <div class="ui" style="display:grid;gap:1rem">
-            <div>
-              <div class="mdl sm"><div class="mh">Create Activity</div><div class="mb"><span>Activity type *</span><div class="fd"></div></div></div>
-              <div class="issue"><span class="pin">1</span>Opened by "Add Activity", but titled "Create Activity"</div>
-            </div>
-            <div>
-              <div class="mdl sm bold"><div class="mh">Add Skill Group</div><div class="mb"><span>Skill group *</span><div class="fd"></div></div></div>
-              <div class="issue"><span class="pin">2</span>Bold input labels</div>
-            </div>
-            <div>
-              <div class="mdl sm odd"><div class="mh">Excerpts</div><div class="mb"><span>Excerpt name *</span><div class="fd"></div></div><div class="mf"><span class="b blue">Apply</span><span class="b">Delete</span><span class="b">Close</span></div></div>
-              <div class="issue"><span class="pin">3</span>Different type, colors and actions from every other modal</div>
-            </div>
-          </div>
-        </div>
-      </div></div>
+      <div class="stage fig"><a class="art-link" href="images/ds-artifacts/audit-modals.png?v=2" target="_blank" rel="noopener"><img class="art" src="images/ds-artifacts/audit-modals.png?v=2" alt="A standard Add Topic modal annotated with three rules, next to three modals that break them: a title that does not match its button, bold input labels and a modal with different type, colors and actions." width="1440" height="1374" loading="lazy"></a></div>
       <figcaption>Modals that should have matched, annotated with where they didn't.</figcaption>
     </figure>
 
     <h3>Badges</h3>
     <p>Badges for the same purpose used different colors and corner radii depending on where they appeared.</p>
     <figure>
-      <div class="stage fig"><div class="duo">
-        <div>
-          <span class="lbl">Activity count badge</span>
-          <div class="ui">
-            <div class="pairs">
-              <div><span class="bg" style="background:#007c91">1 Activity</span><span class="hex">Badge 1 · #007C91</span></div>
-              <div><span class="bg" style="background:#3f7aa3">0 Activities</span><span class="hex">Badge 2 · #3F7AA3</span></div>
-            </div>
-            <p class="note">Two colors for the same job. <span class="rec">#007C91</span> is used more consistently across the platform, so I recommended it.</p>
-          </div>
-        </div>
-        <div>
-          <span class="lbl">Page count badge</span>
-          <div class="ui">
-            <div class="pairs">
-              <div><span class="pc">Activity Pages <span class="bg" style="background:#006a7c;border-radius:6px">0</span></span><span class="hex">#006A7C · 6px radius</span><span class="hex">Long passage activity</span></div>
-              <div><span class="pc">Instruction Pages <span class="bg" style="background:#007c91;border-radius:14px">5</span></span><span class="hex">#007C91 · 14px radius</span><span class="hex">Standard activity</span></div>
-            </div>
-            <p class="note">The style changed by activity type. The <span class="rec">standard activity</span> version matched the rest of the platform.</p>
-          </div>
-        </div>
-      </div></div>
+      <div class="stage fig"><a class="art-link" href="images/ds-artifacts/audit-badges.png?v=2" target="_blank" rel="noopener"><img class="art" src="images/ds-artifacts/audit-badges.png?v=2" alt="Two activity count badges in different colors and two page count badges with different colors and corner radii, with the recommended version of each marked." width="1440" height="722" loading="lazy"></a></div>
       <figcaption>The same badge, styled differently depending on where it appeared.</figcaption>
     </figure>
 
     <h3>Color</h3>
     <p>I mapped every color in the platform to where it was used. Many were near-duplicates, and many had only one use.</p>
     <figure>
-      <div class="stage fig"><div class="ui">
-        <div class="ramp" role="img" aria-label="42 colors found in the platform, including several near-duplicate teals">
-          <i style="--c:#00212b" title="#00212B · Badges (skill group)"></i>
-          <i style="--c:#004450" title="#004450 · Modal header"></i>
-          <i style="--c:#265867" title="#265867 · Table header, widget checkbox"></i>
-          <i style="--c:#3e6977" title="#3E6977 · Table header (hover)"></i>
-          <i class="dup" style="--c:#016576" title="#016576 · Toggle (off, pressed)"></i>
-          <i class="dup" style="--c:#006a7c" title="#006A7C · Secondary button label, icon outline"></i>
-          <i class="dup" style="--c:#007083" title="#007083 · Toggle (off)"></i>
-          <i class="dup" style="--c:#047082" title="#047082 · Toggle (on, pressed)"></i>
-          <i style="--c:#007c91" title="#007C91 · Primary button, accent text, icons, toggle (on)"></i>
-          <i style="--c:#009bb5" title="#009BB5 · Icon accent"></i>
-          <i style="--c:#4b97a7" title="#4B97A7 · Text input outline"></i>
-          <i style="--c:#679ca9" title="#679CA9 · Secondary button outline (disabled)"></i>
-          <i class="dup" style="--c:#87b1bd" title="#87B1BD · Toggle (off, disabled)"></i>
-          <i class="dup" style="--c:#8ab7c3" title="#8AB7C3 · Toggle (on, disabled)"></i>
-          <i style="--c:#91bdc7" title="#91BDC7 · Decrement button (disabled)"></i>
-          <i style="--c:#a7cbd3" title="#A7CBD3 · Text input outline (disabled)"></i>
-          <i class="dup" style="--c:#bdd6dc" title="#BDD6DC · Toggle (focus, outline)"></i>
-          <i class="dup" style="--c:#bcd3d8" title="#BCD3D8 · Toggle (focus, outline, pressed)"></i>
-          <i style="--c:#b2c4c9" title="#B2C4C9 · Increment button (disabled)"></i>
-          <i style="--c:#7f98a1" title="#7F98A1 · Checkbox (disabled)"></i>
-          <i style="--c:#658892" title="#658892 · Decrement button"></i>
-          <i style="--c:#83a0a8" title="#83A0A8 · Secondary button label (disabled)"></i>
-          <i style="--c:#e0e7e9" title="#E0E7E9 · Secondary button (hover)"></i>
-          <i class="dup" style="--c:#f8f9fa" title="#F8F9FA · Secondary button (default)"></i>
-          <i class="dup" style="--c:#f8f9f9" title="#F8F9F9 · Toggle (disabled)"></i>
-          <i style="--c:#f0f3f4" title="#F0F3F4 · Header fill, disabled input, alert fill"></i>
-          <i style="--c:#eaecef" title="#EAECEF · Tab (hover, outline)"></i>
-          <i style="--c:#e5e5e5" title="#E5E5E5 · Toggle (pressed)"></i>
-          <i style="--c:#cdcdcd" title="#CDCDCD · Dividers"></i>
-          <i class="dup" style="--c:#fdeded" title="#FDEDED · Error alert fill (long passage)"></i>
-          <i class="dup" style="--c:#f2dede" title="#F2DEDE · Error alert fill (standard activity)"></i>
-          <i style="--c:#ebccd1" title="#EBCCD1 · Error alert border"></i>
-          <i style="--c:#b0181e" title="#B0181E · Draft badge, widget error label"></i>
-          <i style="--c:#f15a4a" title="#F15A4A · Error fill (create activity)"></i>
-          <i style="--c:#ffcd00" title="#FFCD00 · Warning alert"></i>
-          <i style="--c:#615879" title="#615879 · Badges (long passage)"></i>
-          <i style="--c:#3f7aa3" title="#3F7AA3 · Badges (activity count)"></i>
-          <i style="--c:#a3c4db" title="#A3C4DB · Primary button (disabled)"></i>
-          <i style="--c:#c9e5dc" title="#C9E5DC · Badges (long passage)"></i>
-          <i style="--c:#96d7a1" title="#96D7A1 · Badges (long passage)"></i>
-          <i style="--c:#489a81" title="#489A81 · Success alerts"></i>
-          <i style="--c:#238834" title="#238834 · Success alerts"></i>
-        </div>
-        <div class="ramp-key"><span><i></i>Near-duplicates of another color</span><span>Hover a swatch to see where it was used</span></div>
-      </div></div>
-      <figcaption>Every color found in the platform. My recommendation: consolidate into a smaller, intentional palette.</figcaption>
+      <div class="stage fig"><a class="art-link" href="images/ds-artifacts/audit-colors.png?v=2" target="_blank" rel="noopener"><img class="art" src="images/ds-artifacts/audit-colors.png?v=2" alt="A grid of the 42 colors found in the platform, with 12 near-duplicates outlined in red." width="1440" height="602" loading="lazy"></a></div>
+      <figcaption>Every color found in the platform, mapped to where it was used.</figcaption>
     </figure>
     <figure>
-      <div class="stage fig"><div class="duo">
-        <div>
-          <span class="lbl">Error alert fill</span>
-          <div class="ui">
-            <div class="pairs">
-              <div><span class="err" style="background:#f2dede;border-radius:99px"><i></i>Is required</span><span class="sw"><i style="--c:#f2dede"></i></span><span class="hex">#F2DEDE · Standard activity</span></div>
-              <div><span class="err" style="background:#fdeded;border-radius:2px"><i></i>A passage is required</span><span class="sw"><i style="--c:#fdeded"></i></span><span class="hex">#FDEDED · Long passage</span></div>
-            </div>
-            <p class="note">Two fills for the same error, depending on the activity type.</p>
-          </div>
-        </div>
-        <div>
-          <span class="lbl">Toggle</span>
-          <div class="ui">
-            <div class="pairs">
-              <div><span class="tg" style="--c:#007c91"></span><span class="sw"><i style="--c:#007c91"></i></span><span class="hex">#007C91 · On</span></div>
-              <div><span class="tg off" style="--c:#007083"></span><span class="sw"><i style="--c:#007083"></i></span><span class="hex">#007083 · Off</span></div>
-            </div>
-            <p class="note">#007083 appears nowhere else. Using <span class="rec">#007C91</span> for both states removes a one-off color.</p>
-          </div>
-        </div>
-      </div></div>
+      <div class="stage fig"><a class="art-link" href="images/ds-artifacts/audit-near-duplicates.png?v=2" target="_blank" rel="noopener"><img class="art" src="images/ds-artifacts/audit-near-duplicates.png?v=2" alt="Two error alerts with different fills and shapes, and two toggles whose on and off states use slightly different teals." width="1440" height="604" loading="lazy"></a></div>
       <figcaption>Two examples of the near-duplicates, up close.</figcaption>
     </figure>
   </div></section>
@@ -329,82 +181,17 @@
           <button role="tab" id="t-dd" aria-controls="p-dd">Dropdowns</button>
         </div>
 
-        <div role="tabpanel" id="p-btn" aria-labelledby="t-btn"><div class="ba">
-          <div><span class="lbl">Instances gathered</span>
-            <div class="ui" style="padding:0"><div class="inst">
-              <div class="r"><span>Topic page</span><span><span class="b"><i class="pl"></i>Add Topic</span><span class="b h">Add Topic</span></span></div>
-              <div class="r"><span>Widgets</span><span><span class="b" style="border-radius:2px"><i class="pl"></i>Add Widget</span></span></div>
-              <div class="r"><span>Modal</span><span><span class="b s" style="text-transform:lowercase">cancel</span><span class="b" style="background:#265867;border-color:#265867">add</span></span></div>
-              <div class="r"><span>Import</span><span><span class="b" style="background:#3e6977;border-color:#3e6977">Upload CSV</span></span></div>
-              <div class="r"><span>Passages</span><span><span class="b" style="background:#2f6fde;border-color:#2f6fde">Apply</span><span class="b s" style="color:#1f2a2e;border-color:#cdcdcd">Close</span></span></div>
-              <div class="r"><span>Settings</span><span><span class="b" style="padding:0 1.4rem">Edit</span><span class="b ic s"><i class="pl"></i></span></span></div>
-              <div class="r"><span>Templates</span><span><span class="b s" style="border-radius:99px">Preview</span></span></div>
-            </div></div>
-          </div>
-          <span class="arr" aria-hidden="true">→</span>
-          <div><span class="lbl">Resulting component set</span>
-            <div class="ui scroll"><div class="cset" style="--n:6">
-              <span></span><span class="ch" style="grid-column:span 3">Primary</span><span class="ch" style="grid-column:span 3">Secondary</span>
-              <span class="rl">Default</span><span class="b"><i class="pl"></i>Label</span><span class="b">Label</span><span class="b ic"><i class="pl"></i></span><span class="b s"><i class="pl"></i>Label</span><span class="b s">Label</span><span class="b s ic"><i class="pl"></i></span>
-              <span class="rl">Hover</span><span class="b h"><i class="pl"></i>Label</span><span class="b h">Label</span><span class="b h ic"><i class="pl"></i></span><span class="b s h"><i class="pl"></i>Label</span><span class="b s h">Label</span><span class="b s h ic"><i class="pl"></i></span>
-              <span class="rl">Focus</span><span class="b f"><i class="pl"></i>Label</span><span class="b f">Label</span><span class="b f ic"><i class="pl"></i></span><span class="b s f"><i class="pl"></i>Label</span><span class="b s f">Label</span><span class="b s f ic"><i class="pl"></i></span>
-              <span class="rl">Pressed</span><span class="b x"><i class="pl"></i>Label</span><span class="b x">Label</span><span class="b x ic"><i class="pl"></i></span><span class="b s x"><i class="pl"></i>Label</span><span class="b s x">Label</span><span class="b s x ic"><i class="pl"></i></span>
-              <span class="rl">Disabled</span><span class="b d"><i class="pl"></i>Label</span><span class="b d">Label</span><span class="b d ic"><i class="pl"></i></span><span class="b s d"><i class="pl"></i>Label</span><span class="b s d">Label</span><span class="b s d ic"><i class="pl"></i></span>
-            </div></div>
-          </div>
-        </div></div>
+        <div role="tabpanel" id="p-btn" aria-labelledby="t-btn"><a class="art-link" href="images/ds-artifacts/build-buttons.png?v=2" target="_blank" rel="noopener"><img class="art" src="images/ds-artifacts/build-buttons.png?v=2" alt="Button instances collected from across the platform and the resulting button component set, with primary and secondary variants in default, hover, focus, pressed and disabled states." width="1440" height="1414" loading="lazy"></a></div>
 
-        <div role="tabpanel" id="p-in" aria-labelledby="t-in"><div class="ba">
-          <div><span class="lbl">Instances gathered</span>
-            <div class="ui" style="padding:0"><div class="inst">
-              <div class="r"><span>Add topic</span><span><span class="in" style="border-color:#bcd3d8"></span></span></div>
-              <div class="r"><span>Topic settings</span><span><span class="in" style="background:#f0f3f4;border-color:#e0e7e9;min-width:10rem"></span></span></div>
-              <div class="r"><span>Add resource</span><span><span class="in" style="border-radius:0"><span class="mg"></span>Search</span></span></div>
-              <div class="r"><span>Widgets</span><span><span class="in" style="min-width:3rem">20</span><span class="in" style="min-width:3rem;border-color:#a7cbd3">1</span></span></div>
-              <div class="r"><span>Activity settings</span><span><span class="in" style="min-width:3rem;background:#f8f9fa">80</span></span></div>
-              <div class="r"><span>New template</span><span><span class="in" style="border-width:0 0 1px;border-radius:0"></span></span></div>
-            </div></div>
-          </div>
-          <span class="arr" aria-hidden="true">→</span>
-          <div><span class="lbl">Resulting component set</span>
-            <div class="ui scroll"><div class="cset" style="--n:3">
-              <span></span><span class="ch">With label</span><span class="ch">Search</span><span class="ch">No label</span>
-              <span class="rl">Default</span><span class="fl"><span>Label</span><span class="in">Input text here.</span></span><span class="fl"><span>Label</span><span class="in"><span class="mg"></span>Input text here.</span></span><span class="in">Input text here.</span>
-              <span class="rl">Hover</span><span class="fl"><span>Label</span><span class="in h">Input text here.</span></span><span class="fl"><span>Label</span><span class="in h"><span class="mg"></span>Input text here.</span></span><span class="in h">Input text here.</span>
-              <span class="rl">Focus</span><span class="fl"><span>Label</span><span class="in f">Input text here.</span></span><span class="fl"><span>Label</span><span class="in f"><span class="mg"></span>Input text here.</span></span><span class="in f">Input text here.</span>
-              <span class="rl">Disabled</span><span class="fl"><span>Label</span><span class="in d">Input text here.</span></span><span class="fl"><span>Label</span><span class="in d"><span class="mg"></span>Input text here.</span></span><span class="in d">Input text here.</span>
-            </div></div>
-          </div>
-        </div></div>
+        <div role="tabpanel" id="p-in" aria-labelledby="t-in"><a class="art-link" href="images/ds-artifacts/build-inputs.png?v=3" target="_blank" rel="noopener"><img class="art" src="images/ds-artifacts/build-inputs.png?v=3" alt="Input instances collected from across the platform and the resulting input component set, with labeled, search and unlabeled variants in default, hover, focus and disabled states." width="1440" height="1368" loading="lazy"></a></div>
 
-        <div role="tabpanel" id="p-dd" aria-labelledby="t-dd"><div class="ba">
-          <div><span class="lbl">Instances gathered</span>
-            <div class="ui" style="padding:0"><div class="inst">
-              <div class="r"><span>Templates</span><span><span class="in" style="min-width:3rem">All<i class="cv"></i></span><span class="in" style="min-width:3rem">All<i class="cv"></i></span></span></div>
-              <div class="r"><span>Activity</span><span><span class="b">Run TTS<i class="cv"></i></span></span></div>
-              <div class="r"><span>Scaffolding</span><span><span class="in" style="min-width:3.5rem;border-radius:0">None<i class="cv"></i></span></span></div>
-              <div class="r"><span>Sidebar</span><span><span style="font-size:.62rem;color:#3e6977">More <i class="cv"></i></span></span></div>
-              <div class="r"><span>Skill group</span><span><span class="b" style="background:#3f7aa3;border-color:#3f7aa3">Add Page<i class="cv"></i></span></span></div>
-              <div class="r"><span>Template list</span><span><span class="in" style="min-width:3rem;border-color:#cdcdcd">100<i class="cv"></i></span></span></div>
-            </div></div>
-          </div>
-          <span class="arr" aria-hidden="true">→</span>
-          <div><span class="lbl">Resulting component set</span>
-            <div class="ui scroll"><div class="cset" style="--n:5">
-              <span></span><span class="ch">Default</span><span class="ch">Hover</span><span class="ch">Focus</span><span class="ch">Pressed</span><span class="ch">Disabled</span>
-              <span class="rl">Primary</span><span class="b">Label<i class="cv"></i></span><span class="b h">Label<i class="cv"></i></span><span class="b f">Label<i class="cv"></i></span><span class="b x">Label<i class="cv"></i></span><span class="b d">Label<i class="cv"></i></span>
-              <span class="rl">With label</span><span class="fl"><span>Label</span><span class="b">Label<i class="cv"></i></span></span><span class="fl"><span>Label</span><span class="b h">Label<i class="cv"></i></span></span><span class="fl"><span>Label</span><span class="b f">Label<i class="cv"></i></span></span><span class="fl"><span>Label</span><span class="b x">Label<i class="cv"></i></span></span><span class="fl"><span>Label</span><span class="b d">Label<i class="cv"></i></span></span>
-              <span class="rl">Secondary</span><span class="b s">Label<i class="cv"></i></span><span class="b s h">Label<i class="cv"></i></span><span class="b s f">Label<i class="cv"></i></span><span class="b s x">Label<i class="cv"></i></span><span class="b s d">Label<i class="cv"></i></span>
-              <span class="rl">With label</span><span class="fl"><span class="cap">LABEL</span><span class="b s">Label<i class="cv"></i></span></span><span class="fl"><span class="cap">LABEL</span><span class="b s h">Label<i class="cv"></i></span></span><span class="fl"><span class="cap">LABEL</span><span class="b s f">Label<i class="cv"></i></span></span><span class="fl"><span class="cap">LABEL</span><span class="b s x">Label<i class="cv"></i></span></span><span class="fl"><span class="cap">LABEL</span><span class="b s d">Label<i class="cv"></i></span></span>
-            </div></div>
-          </div>
-        </div></div>
+        <div role="tabpanel" id="p-dd" aria-labelledby="t-dd"><a class="art-link" href="images/ds-artifacts/build-dropdowns.png?v=3" target="_blank" rel="noopener"><img class="art" src="images/ds-artifacts/build-dropdowns.png?v=3" alt="Dropdown instances collected from across the platform and the resulting dropdown component set, with primary and secondary variants, with and without labels, in every state." width="1440" height="1274" loading="lazy"></a></div>
       </div>
       <figcaption>From scattered one-offs to a single set with every variant and state.</figcaption>
     </figure>
 
     <h3>Testing on real screens</h3>
-    <p>To make sure the pieces worked together, I rebuilt pages from both tools using only the new components. They became a reference for how finished screens should look.</p>
+    <p>To make sure the pieces worked together, I rebuilt pages from both tools using the new components. They became a reference for how finished screens should look. These screens use internal content, so they aren't shown here.</p>
   </div></section>
 
   <!-- ===== OUTCOME ===== -->
